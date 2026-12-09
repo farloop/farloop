@@ -207,8 +207,9 @@ repository's Pages settings, and the domain's records pointed at GitHub
   server: it finds the newest release, checks the download against the release's
   `SHA256SUMS`, and puts `farloop` in `~/.local/bin`. With `FARLOOP_SETUP_KEY` set it
   also joins. Tried in Debian and Alpine containers against a stand-in for the release
-  pages (`FARLOOP_RELEASES` points it elsewhere); never against a real release, because
-  there is none. It expects the release files to be named as the workflow names them.
+  pages (`FARLOOP_RELEASES` points it elsewhere) holding release 0.1.0's own files, and
+  on a Mac against the real release. It expects the release files to be named as the
+  workflow names them.
 - `.github/workflows/release.yml` does all of these when a tag like `v0.1.0` is pushed,
   and collects the files in a draft release with the text of `docs/releases/<tag>.md`.
   On Windows it also tries the installer: installs it, runs the command it installed,

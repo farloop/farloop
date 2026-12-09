@@ -1441,7 +1441,9 @@ seconds, longer than the apps ever do, and a second message still went through o
 same connections.
 
 **Not checked, not done.**
-- No real sign-in has gone through this relay: no phone has been paired through it.
+- No real phone has been paired through this relay. A terminal phone has (2026-12-09,
+  decision 057): it paired in about a second, and a stand-in sign-in went out and came
+  back through `relay.farloop.dev`.
 - Whether the 5 dollars of free use apply to the account it is on is not known. Without
   them it is about 2.50 to 2.70 dollars a month.
 - Push through Fly: the keys would be Fly secrets written to files; not set up, and
@@ -1505,8 +1507,7 @@ finished: decision 056.
   it.
 - There was no licence file then. Decision 057 chose one.
 - `SECURITY.md` asks for reports through the repository's Security tab. GitHub turns
-  private reporting on for public repositories only, so that waits until this one is
-  public.
+  private reporting on for public repositories only: it is on since decision 057.
 - The repository was private then. Decision 057 made it public.
 
 ## 056. On Windows the daemon is not handed its command's output (2026-12-09)
@@ -1632,5 +1633,40 @@ everything else there, and is the same text whoever starts the workflow.
   changed differs from the picture it replaces in the name's line and nowhere else.
 - The tests of the core library pass with the new name.
 
-**Not checked.** At the time of this commit the release workflow, the installer test and
-the publishing workflow have not run. What they showed is added below when they have.
+- The release workflow ran for the first time and found one fault of its own: the Mac
+  job's files arrived inside folders and the checksum step met a folder, so no draft was
+  made. The job now gathers what it releases in one place, and the tag `v0.1.0` was
+  moved to that commit before anything was published.
+- The draft held eleven files. All ten checksums in `SHA256SUMS` match the files.
+- **Windows:** the workflow installed the installer on a real Windows, ran
+  `farloop 0.1.0` from where it was installed, started and stopped a daemon, and removed
+  it again, on both runs.
+- **Linux**, with the release's own files in clean containers on an ARM machine:
+  `install.sh` in Debian and in Alpine (against a stand-in for the release pages, with
+  the release's `SHA256SUMS`), a daemon started and stopped by the installed command, the
+  `.deb` in Debian 12, the `.rpm` in Fedora. From the first build also the AppImage,
+  unpacked, and the x86_64 command under emulation.
+- **macOS:** the command holds both architectures, is signed ad hoc, and runs. After the
+  release was published, the real line, `curl … https://farloop.dev/install.sh | sh`, on
+  a Mac: it fetched the file from the release, the checksum matched, and the installed
+  command started and stopped a daemon. The installed file is the draft's, byte for byte.
+- **The release** is published by the workflow and carries the workflow's name alone, as
+  author and as uploader of every file. Read without signing in.
+- **The repository as a stranger sees it:** MIT, owned by the organisation, its commits
+  by "Farloop" and linked to no account, no members listed. The logs of every workflow
+  run were searched before the repository became public: they name nobody.
+- **The site** was published again: its release file names 0.1.0, all eleven links
+  answer, a visitor on Windows gets the installer, one on Linux the packages, and the Mac
+  and Android cards say "Coming soon".
+- **The relay:** a terminal phone paired through `relay.farloop.dev` and a stand-in
+  sign-in ran to the end through it.
+- Private reporting of security problems, secret scanning and push protection are on.
+
+**Not checked, and known.**
+- No real phone, still. The phone apps are not in the release, so this is true for
+  everyone until they build one.
+- Nobody has used the Windows installer by hand, or the Linux packages on a real desktop.
+- `farloop status | head -2` ends with a Rust panic about a broken pipe when the reader
+  stops early. Seen once, in Alpine. Harmless, and ugly: to be corrected.
+- GitHub's Mac build machines were not given to this repository for about an hour, three
+  times in a row, while its status page said all was well. A release depends on them.
