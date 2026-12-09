@@ -156,9 +156,11 @@ label in `dev.farloop.ios`, `com.apple.springboard` and `com.apple.SafariViewSer
 run with `xcodebuild test-without-building`. It is not kept in the repository.
 
 The pictures in `docs/screenshots` were taken from real runs: "build-box" is the container
-(started with `FARLOOP_COMPUTER_NAME=build-box`), reached through the relay or a Cloudflare
-quick tunnel. The pictures of the screens that name the Mac itself are not here yet: they
-are to be taken again with a made-up name, set the same way. The commands and hosts in
+(started with `FARLOOP_COMPUTER_NAME=build-box`), reached through the relay, and
+"studio-mac" is a daemon on the Mac, reached through a Cloudflare quick tunnel. A daemon
+on the Mac goes by the Mac's own name and has no setting for another, so for these
+pictures the name was replaced in the pairing code (its `n=` field) before the app read
+it: the phone shows a computer under the name its code gave. The commands and hosts in
 them come from stand-ins: a copy of
 `scripts/fake-cli.py` started so that its command line reads `claude auth login`, `az
 login` or `gh auth login --web` (the daemon shows the command line of the process that

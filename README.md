@@ -12,7 +12,7 @@ the tool that asked. You sign in with the phone's own browser, passkeys and biom
 <table>
 <tr>
 <td><img src="docs/screenshots/mac-status-waiting.png" width="300" alt="The Mac panel while a sign-in waits for the phone"></td>
-<td><img src="docs/screenshots/ios-request-long-host.png" width="220" alt="The request on the phone"></td>
+<td><img src="docs/screenshots/ios-request.png" width="220" alt="The request on the phone"></td>
 <td><img src="docs/screenshots/ios-result.png" width="220" alt="The phone after signing in"></td>
 </tr>
 </table>

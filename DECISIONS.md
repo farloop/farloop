@@ -1446,7 +1446,9 @@ same connections.
   them it is about 2.50 to 2.70 dollars a month.
 - Push through Fly: the keys would be Fly secrets written to files; not set up, and
   whether the relay's user may read such files is not known.
-- The workflow has not run: nothing is pushed and the token is not set.
+- The workflow has run once, without the token: it warned and published nothing, as it
+  should. The token is now a secret of the repository (a deploy token for this one app,
+  good for a year). No deploy has gone through the workflow yet.
 - `fly auth login` refuses to run without a terminal; here it was given one with
   `script`. Run that way, the Fly tool also upgraded itself through Homebrew (0.4.80 to
   0.5.28) before signing in.
@@ -1462,9 +1464,10 @@ the project, and not under a person's account.
   that address.**
 - **Pictures show made-up computers**, `studio-mac` and `build-box`. The design board was
   drawn again from its page with those names. Sixteen pictures of the phone apps showed
-  the name of a real computer: they were taken out of `docs/screenshots` and are to be
-  made again. The first page of the README shows another picture of the same screen
-  until then.
+  the name of a real computer: they were taken again from real runs. A daemon on a Mac
+  goes by the Mac's own name and has no setting for another, so the name was replaced in
+  the pairing code before the phone read it; the phone shows a computer under the name
+  its code gave.
 
 **Why.** The owner wants the project to stand under its own name. An organisation also
 keeps the address the same if the work changes hands or more people join, and it is
@@ -1478,14 +1481,29 @@ none shows the old computer name. The four board pictures were compared with the
 they replace: same drawing, new name. The site was published again and every page
 fetched back: all 29 files as on disk, none with the earlier address.
 
+The organisation was made in the browser (GitHub gives no command for it), the
+repository in it is private, and the first push shows `Farloop` as its author, linked to
+no account. The sixteen new pictures, seven of the iPhone app and nine of the Android
+app, come from a simulator and an emulator paired with both computers: `studio-mac`
+through its tunnel and `build-box` through a relay on the same machine. The sign-ins
+listed as done in them ran to the end; the requests shown waiting were denied or
+cancelled afterwards. All 38 pictures in `docs/screenshots` were then read again: none
+names a real computer or a person.
+
+The first push ran every workflow. All jobs passed but the tests on Windows, their first
+run on a real Windows: two tests were wrong about the product. One still expected the
+data folder's earlier name. The other opened a second connection to the daemon's pipe
+without taking the first, and a pipe has one free instance until the daemon takes a
+client. Both are corrected; they compile for Windows here and cannot run here.
+
 **Not checked, not done.**
-- The organisation does not exist yet. GitHub gives no command for creating one, so
-  that is done in the browser; then the repository is made there and this is pushed.
-- A new organisation does not let command-line tools in until its owner allows them.
-- Nothing has been pushed, so no workflow has run.
-- The sixteen pictures are not made again yet. The iPhone ones need real runs against a
-  daemon started with `FARLOOP_COMPUTER_NAME=studio-mac`.
+- Whether the two corrected tests pass is known after the next run on Windows.
+- The organisation's picture has to be set in the browser: GitHub gives no command for
+  it.
 - There is no licence file. Until there is one, people may read the code and may not
   reuse it.
-- `SECURITY.md` asks for reports through the repository's Security tab: private
-  reporting has to be turned on there once the repository exists.
+- `SECURITY.md` asks for reports through the repository's Security tab. GitHub turns
+  private reporting on for public repositories only, so that waits until this one is
+  public.
+- The repository is private. Making it public, and the first release, wait for the
+  owner's word.
