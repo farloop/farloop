@@ -1446,9 +1446,11 @@ same connections.
   them it is about 2.50 to 2.70 dollars a month.
 - Push through Fly: the keys would be Fly secrets written to files; not set up, and
   whether the relay's user may read such files is not known.
-- The workflow has run once, without the token: it warned and published nothing, as it
+- The workflow first ran without the token: it warned and published nothing, as it
   should. The token is now a secret of the repository (a deploy token for this one app,
-  good for a year). No deploy has gone through the workflow yet.
+  good for a year), and the workflow, started by hand, then deployed the relay: it
+  answered at `relay.farloop.dev` afterwards. A deploy started by a change to the
+  relay's code has not happened yet.
 - `fly auth login` refuses to run without a terminal; here it was given one with
   `script`. Run that way, the Fly tool also upgraded itself through Homebrew (0.4.80 to
   0.5.28) before signing in.
@@ -1517,6 +1519,9 @@ as before.
 - **Every CI job ends after twenty minutes**, whatever it is doing.
 - **The Linux test that looks for its own listening socket asks again** when the answer
   is "nobody", for up to a fifth of a second.
+- **The Windows test of the pairing code starts a relay of its own.** It named a relay
+  that does not exist and expected a code all the same.
+- **The Windows test of a job counts only `ping` as what the shell started.**
 
 **Why.** Windows gives a new program every handle of the one that starts it that is
 marked for handing on, and the handles a program was itself started with are marked. So
@@ -1540,15 +1545,31 @@ run side by side in one process, and another test was starting a program at that
 instant. Until a new program replaces the copy of its parent that it begins as, that
 copy holds the parent's sockets. Only the test asks again; the daemon does not.
 
-**Checked.** The change compiles for Windows and passes the linter there
-(cross-compiled; nothing for Windows can run on this Mac). Every test passes on the Mac.
+The pairing test was the third Windows-only test that was wrong about the product, after
+the two in decision 055. A code is shown only once the relay has answered: with a relay
+that cannot be reached, the command says so and shows nothing. The test now runs a
+relay in its own process, as the other tests in that file do.
+
+The job test failed once and passed when run again with nothing changed. It lets go of
+a job and expects the program a shell in that job started to end; on the failed run that
+program was still running five seconds later. Why is not established. The test took
+the first program Windows lists with the shell as its parent. Windows records only the
+parent's number and gives the numbers of ended programs to new ones, so the first one
+listed may have been a program the shell never started. The test now asks for the name
+as well. If it fails again, the cause is elsewhere.
+
+**Checked.** The changes compile for Windows and pass the linter there (cross-compiled;
+nothing for Windows can run on this Mac). Every test passes on the Mac.
+- On a real Windows, with the change: all eleven tests in
+  `crates/farloop/tests/windows.rs` ran to the end, for the first time. The test that
+  runs a command which starts the daemon, and reads its output to the end, passed. So
+  did the Linux test, on Linux.
+- On the Mac, both rounds of the pairing test by hand against a relay on the same
+  machine, with the output in a pipe: the code as text, then the drawing with its
+  colour codes and blocks, each within a second.
 
 **Not checked.**
-- Whether the two tests now finish on Windows: the run after this commit says. Four of
-  the eleven tests in `crates/farloop/tests/windows.rs` had not reported when the job was
-  stopped, the two stuck ones among them.
+- The pairing test and the job test on Windows after their changes: the next run says.
 - Other handles that a parent marked for handing on still reach the daemon. Leaving
   them out needs a list of handles given to Windows when the daemon is started, which
   Rust's standard library does not offer in a stable release.
-- The Linux test's change was not compiled here: one dependency needs a Linux C
-  compiler, and Docker was not running.

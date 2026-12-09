@@ -364,10 +364,18 @@ fn the_pairing_code_is_printed_where_the_output_is_not_a_console() {
     use std::io::Read;
 
     // The code as text when asked, and as a drawing otherwise: both must come out of a
-    // pipe unharmed. The relay named here does not exist; the code is shown all the same.
+    // pipe unharmed. A code is shown only once the relay has answered, so a relay runs
+    // here for as long as the test does.
+    let relay_runs = tokio::runtime::Builder::new_multi_thread().worker_threads(1).enable_all().build().unwrap();
+    let relay = relay_runs.block_on(async {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let relay = format!("ws://{}/v1", listener.local_addr().unwrap());
+        tokio::spawn(serve_with(listener, Arc::new(NoPush), Duration::from_secs(600)));
+        relay
+    });
     let home = scratch("pair");
     let paths = Paths::in_directory(home.clone()).unwrap();
-    std::fs::write(&paths.config, r#"{"relay":"ws://127.0.0.1:9/v1"}"#).unwrap();
+    std::fs::write(&paths.config, format!(r#"{{"relay":"{relay}"}}"#)).unwrap();
     let _stopped_at_the_end = StopsTheDaemon(home.clone());
     for arguments in [vec!["pair", "--text"], vec!["pair"]] {
         let mut pairing = Command::new(FARLOOP)

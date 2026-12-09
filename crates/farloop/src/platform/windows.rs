@@ -455,8 +455,11 @@ mod tests {
         }
     }
 
-    /// The processes that `process` started and that still run.
-    fn started_by(process: u32) -> Vec<u32> {
+    /// The `ping` programs that `process` started and that still run. The name is asked
+    /// for as well as the parent: Windows records only the parent's number, and gives the
+    /// number of a program that ended to a new one, so a program left from before can be
+    /// listed under a shell that never started it.
+    fn pings_started_by(process: u32) -> Vec<u32> {
         let mut found = Vec::new();
         // SAFETY: as in `parent_of`.
         unsafe {
@@ -467,7 +470,9 @@ mod tests {
             entry.dwSize = size_of::<PROCESSENTRY32W>() as u32;
             let mut more = Process32FirstW(snapshot.as_raw_handle(), &mut entry) != 0;
             while more {
-                if entry.th32ParentProcessID == process && running(entry.th32ProcessID) {
+                let length = entry.szExeFile.iter().position(|unit| *unit == 0).unwrap_or(entry.szExeFile.len());
+                let name = String::from_utf16_lossy(&entry.szExeFile[..length]);
+                if entry.th32ParentProcessID == process && name.eq_ignore_ascii_case("ping.exe") && running(entry.th32ProcessID) {
                     found.push(entry.th32ProcessID);
                 }
                 more = Process32NextW(snapshot.as_raw_handle(), &mut entry) != 0;
@@ -489,7 +494,7 @@ mod tests {
     fn its_later_program(shell: &Child) -> u32 {
         std::thread::sleep(Duration::from_millis(1500));
         for _ in 0..200 {
-            if let Some(program) = started_by(shell.id()).first() {
+            if let Some(program) = pings_started_by(shell.id()).first() {
                 return *program;
             }
             std::thread::sleep(Duration::from_millis(25));
