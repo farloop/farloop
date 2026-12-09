@@ -263,8 +263,9 @@ mod windows_tests {
         assert_eq!(Paths::in_directory(shouted).unwrap().socket, paths.socket);
         assert_eq!(Paths::in_directory(dotted).unwrap().socket, paths.socket);
         assert_ne!(Paths::in_directory(scratch("Other")).unwrap().socket, paths.socket);
-        // Without the variable, the directory is the account's own.
-        assert!(os::default_directory().unwrap().ends_with("Farloop"));
+        // Without the variable, the directory is the account's own: `Farloop\Data` in its
+        // local data, beside the folder the installer puts the programs in.
+        assert!(os::default_directory().unwrap().ends_with(Path::new("Farloop").join("Data")));
         let _ = std::fs::remove_dir_all(&directory);
     }
 }

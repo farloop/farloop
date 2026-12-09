@@ -540,13 +540,15 @@ mod tests {
     #[tokio::test]
     async fn the_pipe_names_this_account_and_nobody_else() {
         let paths = scratch();
-        let _listener = Listener::bind(&paths).await.unwrap();
+        let mut listener = Listener::bind(&paths).await.unwrap();
         let client = connect(&paths).unwrap();
         let (accounts, inherits) = security::who_may_use_pipe(&client.pipe).unwrap();
         assert_eq!(accounts, [security::user_sid().unwrap()]);
         assert!(!inherits);
         assert!(security::pipe_is_mine(&client.pipe).unwrap());
-        // The same check through Tokio's client.
+        // The same check through Tokio's client. The pipe has one instance until the
+        // daemon takes a client, so the first one is taken before the second asks.
+        let _first = timeout(Duration::from_secs(5), listener.accept()).await.expect("the first client is taken").unwrap();
         let _ = connect_async(&paths).await.unwrap();
         let _ = std::fs::remove_dir_all(&paths.directory);
     }
