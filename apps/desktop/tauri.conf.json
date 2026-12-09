@@ -24,6 +24,7 @@
     "longDescription": "When a command-line tool on this computer asks for a browser sign-in and you are away, Farloop sends the sign-in to your phone and brings the result back.",
     "publisher": "Farloop",
     "homepage": "https://farloop.dev",
+    "license": "MIT",
     "externalBin": ["bin/farloop"],
     "windows": {
       "nsis": {

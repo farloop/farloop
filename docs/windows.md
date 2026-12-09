@@ -1,8 +1,9 @@
 # Farloop on Windows
 
-**Status: written and compiled, never run.** The code was built for Windows on a Mac and
-has not been started on a Windows PC by anyone. The last section says how to try it, step
-by step, and what each step should show.
+**Status: tested on a build server, not yet used by a person.** The tests that need
+Windows pass on a real Windows, the build server's. Nobody has started Farloop on a
+Windows PC and used it. The last section says how to try it, step by step, and what each
+step should show.
 
 For Windows 10 version 1809 or later and Windows 11, on 64-bit Intel and AMD processors.
 
@@ -16,8 +17,9 @@ For Windows 10 version 1809 or later and Windows 11, on 64-bit Intel and AMD pro
 
 - **`farloop-app.exe`**: the app with a window and a tray icon (`apps/desktop`), which
   starts the daemon and calls the same functions as the commands above. Its installer
-  carries all three programs. An installer was built on a Mac to check that it can be
-  made; like everything else here, it has not been run.
+  carries all three programs. The release workflow builds the installer on Windows and,
+  before it is offered, installs it, runs the command it installed and removes it again
+  (`apps/desktop/tests/windows/installer.ps1`). Nobody has clicked through it.
 
 ## How it works
 
@@ -143,30 +145,30 @@ The decision made from these is the same as on the other systems.
 
 ## What has not been run
 
-Nothing on this page has run on Windows. In particular:
+No person has used any of this on a PC.
 
-- the pipe: its access rule, the check of who connects, the read timeout;
-- the folder's and the files' access rules;
-- reading the listening sockets and the command line of another program;
-- the lock, display and idle readings;
-- the job that ends the tunnel program;
-- `farloop-open.exe`: how fast a link opens through it, and whether the browser then
-  comes to the front;
-- the registry entries, and whether Settings then lists Farloop for HTTP and HTTPS, on
-  Windows 10 and on Windows 11;
+The build server runs the tests that need Windows on `windows-latest` at each push, and
+they pass. They cover the pipe, the access rules, the registry (under a key of their
+own), the listening sockets, the job, and the real `farloop.exe` and `farloop-open.exe`.
+They do not change the default browser and open no browser. The first time they ran, they
+found that a daemon started by a command kept that command's output open: corrected, and
+recorded as decision 056.
+
+What no test there shows, and nobody has looked at:
+
+- the lock, display and idle readings on a desktop someone sits at;
+- `farloop-open.exe`: how fast a link opens through it by a real click, and whether the
+  browser then comes to the front;
+- whether Settings lists Farloop for HTTP and HTTPS once it is registered, on Windows 10
+  and on Windows 11;
 - the name Settings shows for Farloop (the programs carry no icon and no version details);
 - the QR code in Windows Terminal and in the old console window;
-- a build with Microsoft's compiler, which is what the build server uses, and a build for
-  ARM processors.
+- the app's window and its tray icon;
+- a build for ARM processors.
 
-What did run, on the Mac: every test that does not need Windows (186 pass), and a complete
-build of both programs and of every test for Windows with the GNU compiler.
-
-Tests that need Windows are written and are compiled for Windows. The build server runs
-them on `windows-latest` from the first push. They cover the pipe, the access rules, the
-registry (under a key of their own), the listening sockets, the job, and the real
-`farloop.exe` and `farloop-open.exe`. They do not change the default browser and open no
-browser.
+What ran on the Mac: every test that does not need Windows, and a complete build of both
+programs and of every test for Windows with the GNU compiler. The build server uses
+Microsoft's.
 
 Doubtful points, each worth a look during the first test:
 

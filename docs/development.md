@@ -177,7 +177,7 @@ domain is registered and its DNS lives (decision 053).
   published. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (in Cloudflare: My
   Profile, API Tokens, the "Edit Cloudflare Workers" template, limited to this account
   and this domain) and `CLOUDFLARE_ACCOUNT_ID`. Without them it says so and publishes
-  nothing. It has not run yet: nothing is pushed.
+  nothing. It has run without them, and said so.
 - One switch was set by hand, in the domain's settings at Cloudflare: SSL/TLS, Edge
   Certificates, **Always Use HTTPS**. Browsers only ever use HTTPS for a `.dev` name, but
   without it `curl http://farloop.dev/install.sh` is answered over plain HTTP. It is on.
@@ -210,8 +210,14 @@ repository's Pages settings, and the domain's records pointed at GitHub
   pages (`FARLOOP_RELEASES` points it elsewhere); never against a real release, because
   there is none. It expects the release files to be named as the workflow names them.
 - `.github/workflows/release.yml` does all of these when a tag like `v0.1.0` is pushed,
-  and collects the files in a draft release. `.github/workflows/ci.yml` runs the tests and
-  builds every app on each push. Neither workflow has run yet.
+  and collects the files in a draft release with the text of `docs/releases/<tag>.md`.
+  On Windows it also tries the installer: installs it, runs the command it installed,
+  and removes it. An unsigned Mac app is built and left out. `.github/workflows/ci.yml`
+  runs the tests and builds every app on each push.
+- **To release:** write `docs/releases/v0.2.0.md`, push the tag `v0.2.0`, read the draft
+  the workflow leaves, then start the "Publish release" workflow with that tag
+  (`gh workflow run publish.yml -f tag=v0.2.0`). It publishes the draft and the site.
+  Releases are published that way and not with the button on the draft's page.
 - Pairing goes through Farloop's relay, `wss://relay.farloop.dev/v1`, when the person
   has chosen nothing else. The address is in `crates/farloop/src/daemon.rs`.
   `FARLOOP_DEFAULT_RELAY`, set when building, names another default, for a fork or a test;

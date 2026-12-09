@@ -1503,13 +1503,11 @@ finished: decision 056.
 **Not checked, not done.**
 - The organisation's picture has to be set in the browser: GitHub gives no command for
   it.
-- There is no licence file. Until there is one, people may read the code and may not
-  reuse it.
+- There was no licence file then. Decision 057 chose one.
 - `SECURITY.md` asks for reports through the repository's Security tab. GitHub turns
   private reporting on for public repositories only, so that waits until this one is
   public.
-- The repository is private. Making it public, and the first release, wait for the
-  owner's word.
+- The repository was private then. Decision 057 made it public.
 
 ## 056. On Windows the daemon is not handed its command's output (2026-12-09)
 
@@ -1578,3 +1576,61 @@ nothing for Windows can run on this Mac). Every test passes on the Mac.
 - Other handles that a parent marked for handing on still reach the daemon. Leaving
   them out needs a list of handles given to Windows when the daemon is started, which
   Rust's standard library does not offer in a stable release.
+
+## 057. MIT, a public repository, and a first release without the signed parts (2026-12-09)
+
+**Choice.**
+- **The licence is MIT**, in the name of "Farloop contributors". The file is `LICENSE`;
+  the Rust manifests and the desktop packages name it, and so do the README and the
+  site's footer.
+- **The repository is public.**
+- **Release 0.1.0 holds what needs no signing key**: the `farloop` command for macOS and
+  Linux, the Linux app's packages and the Windows installer. The Mac app and the phone
+  apps are not in it. The README, the site and the release's text say so.
+- **An unsigned Mac app is built by the release workflow and left out of the release.**
+- **The release workflow tries the Windows installer** before it is offered: it installs
+  it without questions, runs the command it installed, and removes it
+  (`apps/desktop/tests/windows/installer.ps1`).
+- **A release is published by a workflow**, `publish.yml`, started by hand with the tag
+  once the draft has been read. The release's text is a file in the repository,
+  `docs/releases/<tag>.md`, and a tag without that file gets no draft.
+- **The history was made again once, before the repository became public.** A guide
+  named a host that is not the project's, and the made-up person in some tests and in
+  one drawing was given another name. Six commits, the same content otherwise.
+
+**Why.** The owner chose the licence, the publication and the release.
+
+MIT is short and well known, and lets anyone reuse the code as long as the notice stays.
+"Farloop contributors" because the project stands under its own name (decision 055). The
+typeface keeps its own licence.
+
+A tool that carries sign-ins has to be readable by the people who decide whether to trust
+it, and the site already pointed at the repository.
+
+The signed parts wait because each needs something that does not exist yet. Signing the
+Mac app and offering the iPhone app both need an Apple developer account. The Android
+app needs a release key, which then has to be kept safe for every later version: that is
+the owner's to make. macOS refuses to open an unsigned app that was downloaded, so
+offering one would teach people to switch that protection off; whoever can do that can
+also run `apps/macos/build.sh`.
+
+The installer had never run anywhere, and a broken installer is the first thing a person
+on Windows would meet. A build server cannot click through it, but the silent install
+copies the same files and runs the same hooks.
+
+Decision 055 says releases are made by the workflow. Whether GitHub then names the person
+who presses the button on a draft was not established, so no person presses it: the
+workflow publishes. The text of a release in the repository is read and corrected like
+everything else there, and is the same text whoever starts the workflow.
+
+**Checked.**
+- Every commit of the new history was searched, text and binary files alike, for a
+  person's name or address, a real computer's name, the names of the owner's other
+  projects, home folders, keys and tokens: nothing. The six commits differ from the six
+  they replace in seven files and nothing else.
+- Every tracked picture was read with the Mac's text recognition. The one drawing that
+  changed differs from the picture it replaces in the name's line and nowhere else.
+- The tests of the core library pass with the new name.
+
+**Not checked.** At the time of this commit the release workflow, the installer test and
+the publishing workflow have not run. What they showed is added below when they have.

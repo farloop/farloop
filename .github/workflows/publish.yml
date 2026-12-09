@@ -1,0 +1,37 @@
+# Publishes a draft release once a person has read it. Started by hand, with the tag.
+#
+# The release workflow leaves a draft. Publishing it here, and not with the button on the
+# draft's page, keeps releases the work of the workflow from start to end. The site is
+# then published again, so that its download buttons point at the new files.
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag of the draft to publish, such as v0.1.0
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Check that the draft is there and whole
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets --jq '"draft: \(.isDraft), files: \(.assets | length)"'
+          [ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = "true" ] || { echo "::error::$TAG is not a draft"; exit 1; }
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx SHA256SUMS || { echo "::error::$TAG has no SHA256SUMS"; exit 1; }
+      - name: Publish it
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+      # A release published by a workflow does not start other workflows by itself.
+      - name: Publish the site again
+        run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -51,36 +51,37 @@ The details, and what has not been reviewed yet, are in [SECURITY.md](SECURITY.m
 
 ## Status
 
-This is a pre-release. It works end to end, and it has not been used widely.
+This is a first release, 0.1.0. It works end to end, and it has not been used widely.
 
 - **Runs today:** the daemon and the `farloop` command on macOS and Linux, the Mac app,
-  the Linux app, the relay, and the iOS and Android apps.
-- **Checked for real:** the whole test suite on macOS and Linux; a `claude auth login`
-  and a `gh auth login` carried from start to phone; pairing and sign-ins through a real
-  Cloudflare tunnel with both phone apps in the simulator and the emulator; a setup key
-  from the Mac app to a second machine and a sign-in from that machine; the Linux app and
-  its packages in clean containers.
-- **Written, not yet run:** everything for Windows. The daemon, the command, the link
-  handler, the app and its installer are compiled on a Mac and have never been started on
-  a PC. [docs/windows.md](docs/windows.md) has the steps to try them.
+  the Linux app, the iOS and Android apps, and Farloop's relay, `relay.farloop.dev`.
+- **Checked for real:** the whole test suite on macOS, Linux and Windows; a
+  `claude auth login` and a `gh auth login` carried from start to phone; pairing and
+  sign-ins through a real Cloudflare tunnel with both phone apps in the simulator and the
+  emulator; a setup key from the Mac app to a second machine and a sign-in from that
+  machine; the Linux app and its packages in clean containers.
+- **On Windows, by a build server only:** the daemon, the command and the link handler
+  pass their tests on a real Windows, and the installer is installed, run and removed
+  there before a release. Nobody has used the app on a PC yet.
+  [docs/windows.md](docs/windows.md) has the steps to try it.
 - **Not yet:** real phones, push notifications to a real phone, Codex and gcloud, a real
-  Linux desktop, and an independent security review. There are no releases yet, so no
-  signed downloads: for now it is built from source. Farloop's relay, which the apps use
-  by default, is not running yet: until it is, pair through a tunnel or a relay of your own.
+  Linux desktop, and an independent security review. The Mac app is not signed and the
+  phone apps are not in the stores, so those are built from source for now.
 
 ## Install
 
-| On | How | What you get |
-|---|---|---|
-| Mac | Open the disk image and drag Farloop to Applications, or `brew install --cask farloop` | The app, with the `farloop` command inside |
-| Windows | Run the installer; it needs no administrator rights | The app and the `farloop` command |
-| Linux desktop | The `.deb`, the `.rpm` or the AppImage | The app and the `farloop` command |
-| Server or cloud machine | `curl -fsSL https://farloop.dev/install.sh \| sh` | The `farloop` command alone |
-| iPhone, Android | The phone app | |
+| On | How | What you get | In 0.1.0 |
+|---|---|---|---|
+| Mac | Open the disk image and drag Farloop to Applications | The app, with the `farloop` command inside | Not yet: build it, or take the command alone with the line for servers |
+| Windows | Run the installer; it needs no administrator rights | The app and the `farloop` command | Yes, a preview, not signed |
+| Linux desktop | The `.deb`, the `.rpm` or the AppImage | The app and the `farloop` command | Yes, a preview |
+| Server or cloud machine | `curl -fsSL https://farloop.dev/install.sh \| sh` | The `farloop` command alone | Yes, for Linux and macOS |
+| iPhone, Android | The phone app | | Not yet: build it |
 
-None of these can be downloaded yet: the first release is not out. Until then, build it:
-[docs/development.md](docs/development.md). In short, on a Mac with Rust and Xcode's
-command line tools:
+The files are on the [releases page](https://github.com/farloop/farloop/releases), and
+[farloop.dev](https://farloop.dev) offers the one for your system. What is not there yet
+is built from source: [docs/development.md](docs/development.md). In short, on a Mac
+with Rust and Xcode's command line tools:
 
 ```sh
 apps/macos/build.sh && open apps/macos/build/Farloop.app
@@ -233,5 +234,9 @@ with TLS and push.
 - [docs/windows.md](docs/windows.md): how it works on Windows, and how to try it on a PC.
 - [apps/desktop/README.md](apps/desktop/README.md): the Windows and Linux app.
 - [docs/brand](docs/brand): the design the apps share.
+
+## Licence
+
+MIT: see [LICENSE](LICENSE). The typeface, Archivo, comes under the SIL Open Font License.
 
 Created in [T3 Code](https://t3.codes).
