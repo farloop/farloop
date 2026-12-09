@@ -1,0 +1,14 @@
+# The Farloop daemon as a systemd user service.
+#
+#   cp packaging/linux/farloop.service ~/.config/systemd/user/
+#   systemctl --user enable --now farloop
+#   loginctl enable-linger "$USER"     # on a server: keep it running with nobody logged in
+[Unit]
+Description=Farloop: finish CLI browser logins from your phone
+
+[Service]
+ExecStart=%h/.local/bin/farloop daemon
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

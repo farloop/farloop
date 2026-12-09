@@ -1,0 +1,19 @@
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.gradle/
+local.properties
+target/
+apps/ios/Core/
+apps/android/app/src/main/jniLibs/
+apps/android/app/src/main/java/uniffi/
+dist/
+
+# Local settings and keys for a relay deployment.
+packaging/relay/.env
+# Drafts for the launch, kept out of the repository.
+docs/launch/
+# What the Cloudflare tool leaves behind when the site is published.
+.wrangler/

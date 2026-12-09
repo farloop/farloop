@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farloop on servers and cloud machines</title>
+<meta name="description" content="Sign-ins from machines with no screen, on your phone: install the farloop command with one line, add your machines from the Farloop app, and run your agents through it.">
+<meta name="theme-color" content="#E3EAF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://farloop.dev/servers/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://farloop.dev/servers/">
+<meta property="og:title" content="Farloop on servers and cloud machines">
+<meta property="og:description" content="Sign-ins from machines with no screen, on your phone. One line installs the farloop command.">
+<meta property="og:image" content="https://farloop.dev/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var d=document.documentElement,t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")d.dataset.theme=t;d.classList.add("js")})()</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32" fill="none">
+    <mask id="mark-gap"><rect width="32" height="32" fill="#fff"/><circle cx="26.5" cy="16" r="5.6" fill="#000"/></mask>
+    <g transform="rotate(-30 16 16)">
+      <rect x="4" y="9" width="22.5" height="14" rx="7" stroke="currentColor" stroke-width="2.8" mask="url(#mark-gap)"/>
+      <circle cx="26.5" cy="16" r="4.1" fill="var(--go)"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Farloop, home"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg>Farloop</a>
+  <nav aria-label="Site">
+    <a href="../#how">How it works</a>
+    <a href="./" aria-current="page">Servers</a>
+    <a href="../how-it-works/">The details</a>
+    <a class="pill small" href="../#download">Download</a>
+  </nav>
+</header>
+
+<main>
+<section class="page-head">
+  <p class="eyebrow">Servers and cloud machines</p>
+  <h1 class="display">Farloop where there is no screen.</h1>
+  <p class="lede">A build server, a cloud workstation, a container: the agents there ask you to sign in too, and nobody is sitting in front of them. Add those machines from your computer once, and their sign-ins come to your phone.</p>
+</section>
+
+<div class="guide">
+  <nav class="onpage" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#setup">Set up your machines</a></li>
+      <li><a href="#key">The setup key</a></li>
+      <li><a href="#run">Run your agents</a></li>
+      <li><a href="#install">The install line</a></li>
+      <li><a href="#other">Other ways to connect</a></li>
+      <li><a href="#commands">Commands</a></li>
+    </ol>
+  </nav>
+
+  <div class="chapters">
+  <section id="setup" class="chapter prose">
+    <h2 class="display">Set up your machines.</h2>
+    <p class="intro">A server has no screen to show a code on, so it is paired through a computer you have paired already. Nothing is scanned on the machine.</p>
+    <p class="need"><b>You need</b> Farloop on your computer and on your phone, paired with each other. <a class="nowrap" href="../#download">Get Farloop</a></p>
+    <p class="notice" data-unreleased hidden>The first release is being prepared. Until it is out, the install line has nothing to fetch.</p>
+
+    <ol class="path">
+      <li id="add">
+        <p class="where">On your computer</p>
+        <h3>Add the machines</h3>
+        <div class="ways" data-ways="How to add them">
+          <section>
+            <h4>In the app</h4>
+            <p>Open <b>Devices</b> and choose <b>Add remote machines…</b> Give them a name you will recognise on your phone. One name can stand for one server, or for every box your agents run in.</p>
+            <figure class="shot desk">
+              <div class="win narrow lit" role="img" aria-label="A Farloop window that says: Add remote machines. Give them a name you will recognise on your phone. The name typed is agent-boxes. Two buttons: Cancel and Continue.">
+                <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="name">Farloop</span><span></span></div>
+                <div class="body">
+                  <p class="head display">Add remote machines.</p>
+                  <p class="line">Give them a name you will recognise on your phone.</p>
+                  <p class="field">agent-boxes</p>
+                  <div class="buttons"><span>Cancel</span><span class="on">Continue</span></div>
+                </div>
+              </div>
+            </figure>
+          </section>
+          <section>
+            <h4>In a terminal</h4>
+            <p>The same thing without the app, on a computer that is already paired. The name is yours to choose:</p>
+            <div class="terminal">
+              <pre><b>$</b> farloop remote add agent-boxes</pre>
+              <button type="button" class="copy js-only" data-copy="farloop remote add agent-boxes" aria-label="Copy this command"><span>Copy</span></button>
+            </div>
+          </section>
+        </div>
+      </li>
+      <li>
+        <p class="where phone">On your phone</p>
+        <h3>Tap Add</h3>
+        <p>Farloop on your phone asks whether to add machines under that name. Agree only if you are setting them up yourself, right now.</p>
+        <figure class="shot desk slim">
+          <div class="win narrow sheet lit" role="img" aria-label="The question on the phone. studio-mac asks: Add agent-boxes? They will send their sign-ins to this phone, like a computer you paired. Two buttons: Add, and Don't add.">
+            <div class="body">
+              <p class="label">studio-mac asks</p>
+              <p class="head display">Add agent-boxes?</p>
+              <p class="line">They will send their sign-ins to this phone, like a computer you paired.</p>
+              <div class="buttons start"><span class="on">Add</span><span>Don't add</span></div>
+            </div>
+          </div>
+        </figure>
+      </li>
+      <li>
+        <p class="where">On your computer</p>
+        <h3>Copy the two lines</h3>
+        <p>Farloop now shows two lines: the first installs the <code>farloop</code> command, the second pairs a machine. The key in it is shown once.</p>
+        <figure class="shot desk">
+          <div class="win narrow lit" role="img" aria-label="The last step in the Farloop app. It says: Run this on each machine. Two lines follow: the install command, and farloop join with a long key. A Copy button. Then: This key is shown once, and it sets up every machine you add as agent-boxes. Treat it like a password: whoever has it can ask your phone to sign in as agent-boxes. A Done button.">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="name">Farloop</span><span></span></div>
+            <div class="body">
+              <p class="head display">Run this on each machine.</p>
+              <pre>curl -fsSL https://farloop.dev/install.sh | sh
+farloop join flkey1_7Qm2…e9Xw</pre>
+              <div class="buttons start"><span class="soft">Copy</span></div>
+              <p class="line">This key is shown once, and it sets up every machine you add as agent-boxes. Treat it like a password: whoever has it can ask your phone to sign in as agent-boxes.</p>
+              <div class="buttons"><span class="on">Done</span></div>
+            </div>
+          </div>
+        </figure>
+      </li>
+      <li>
+        <p class="where machine">On each machine</p>
+        <h3>Run them</h3>
+        <div class="ways" data-ways="How the machine gets the key">
+          <section>
+            <h4>By hand</h4>
+            <p>Paste the two lines into the machine's terminal.</p>
+            <div class="terminal">
+              <div class="bar"><i></i><i></i><i></i><span>you@agent-box-1</span></div>
+              <pre><b>$</b> curl -fsSL https://farloop.dev/install.sh | sh
+<b>$</b> farloop join <em>&lt;the key the app gave you&gt;</em></pre>
+            </div>
+            <p class="notice"><b>On a machine that other people use</b>, run <code>farloop join</code> with no key and paste the key when it asks. A key typed on the command line can be seen by the machine's other users while the command runs.</p>
+          </section>
+          <section>
+            <h4>From an image or a script</h4>
+            <p>Give the key to the machines as a secret named <code>FARLOOP_SETUP_KEY</code>, through whatever your cloud uses for secrets. The install line then pairs a machine when it finishes, and so does Farloop the first time it starts there.</p>
+            <div class="terminal">
+              <pre><em># with FARLOOP_SETUP_KEY set in the machine's environment</em>
+<b>$</b> curl -fsSL https://farloop.dev/install.sh | sh
+<em># …</em>
+This machine is paired with iPhone. Its sign-ins go to that phone.</pre>
+            </div>
+            <p>You set this up once, and nobody types anything on a machine. The same key works for every machine made this way.</p>
+          </section>
+        </div>
+      </li>
+      <li>
+        <p class="where machine">On the machine</p>
+        <h3>Run your agent through Farloop</h3>
+        <p><code>farloop run</code> starts a command with its browser pointed at Farloop. On a machine with no desktop, every sign-in goes to the phone.</p>
+        <div class="terminal">
+          <pre><b>$</b> farloop run -- claude auth login</pre>
+          <button type="button" class="copy js-only" data-copy="farloop run -- claude auth login" aria-label="Copy this command"><span>Copy</span></button>
+        </div>
+      </li>
+      <li class="end">
+        <p class="where phone">On your phone</p>
+        <h3>The sign-in comes to you</h3>
+        <p>It arrives under the name you gave, with the machine's own name beside it. You approve it and sign in on the phone, and the agent carries on.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="key" class="chapter prose">
+    <h2 class="display">The setup key.</h2>
+    <p class="notice"><b>It works like a password for those machines.</b> Whoever has it can ask your phone to sign in under that name. They cannot sign in to anything: you still approve each request and sign in yourself. Keep it where you keep secrets, and out of tickets and chats.</p>
+    <div class="cards">
+      <div class="card"><h3>It is shown once</h3><p>If you lose it, make a new one under another name.</p></div>
+      <div class="card"><h3>You can stop them at any time</h3><p>In the phone app, forget the name: every machine set up with that key stops. "Remove from list" on the computer only tidies that list.</p></div>
+      <div class="card"><h3>One key, as many machines as you like</h3><p>Put it in the image or the template your machines are made from, and every machine made from it is paired. On your phone they share the name you gave, and each request says which machine it comes from. Two of them can ask at the same moment: each gets its own answer.</p></div>
+      <div class="card"><h3>It goes through a relay</h3><p>Farloop's, which is the default, or one of your own. A computer that reaches your phone through its own tunnel cannot add machines. The app says so, and what to do about it.</p></div>
+    </div>
+  </section>
+
+  <section id="run" class="chapter prose">
+    <h2 class="display">Run your agents.</h2>
+    <p class="intro">One command sends a tool's sign-in to your phone. The rest is for runs that nobody watches.</p>
+    <div class="terminal">
+      <pre><b>$</b> farloop run -- claude auth login</pre>
+      <button type="button" class="copy js-only" data-copy="farloop run -- claude auth login" aria-label="Copy this command"><span>Copy</span></button>
+    </div>
+    <h3>Every tool, without typing <code>farloop run</code></h3>
+    <p>Make Farloop the machine's <code>BROWSER</code>, and every tool's sign-ins go through it:</p>
+    <div class="terminal">
+      <pre><b>$</b> ln -s "$(command -v farloop)" ~/.local/bin/farloop-browser
+<b>$</b> export BROWSER="$HOME/.local/bin/farloop-browser"</pre>
+      <button type="button" class="copy js-only" data-copy="ln -s &quot;$(command -v farloop)&quot; ~/.local/bin/farloop-browser&#10;export BROWSER=&quot;$HOME/.local/bin/farloop-browser&quot;" aria-label="Copy these two commands"><span>Copy</span></button>
+    </div>
+    <h3>Tools that print a code</h3>
+    <p>Some tools print a short code to type on a web page. When the tool's output is not a terminal, or with <code>--codes</code>, Farloop reads the code from what the tool prints and sends it to the phone:</p>
+    <div class="terminal">
+      <pre><b>$</b> farloop run -- gh auth login --web</pre>
+      <button type="button" class="copy js-only" data-copy="farloop run -- gh auth login --web" aria-label="Copy this command"><span>Copy</span></button>
+    </div>
+    <h3>A login that expires during an unattended run</h3>
+    <p>Claude Code and Codex do not open a sign-in page when a login expires. They stop with an error, so whatever supervises the run has to start the login again:</p>
+    <div class="terminal">
+      <pre><b>$</b> farloop run --phone -- claude auth login</pre>
+      <button type="button" class="copy js-only" data-copy="farloop run --phone -- claude auth login" aria-label="Copy this command"><span>Copy</span></button>
+    </div>
+    <h3>Keep Farloop running after a restart</h3>
+    <p>On Linux with systemd, the install line leaves a user unit, switched off. To start Farloop with the machine, and with nobody logged in:</p>
+    <div class="terminal">
+      <pre><b>$</b> systemctl --user enable --now farloop
+<b>$</b> loginctl enable-linger "$USER"</pre>
+      <button type="button" class="copy js-only" data-copy="systemctl --user enable --now farloop&#10;loginctl enable-linger &quot;$USER&quot;" aria-label="Copy these two commands"><span>Copy</span></button>
+    </div>
+  </section>
+
+  <section id="install" class="chapter prose">
+    <h2 class="display">The install line.</h2>
+    <p class="notice" data-unreleased hidden>The first release is being prepared. Until it is out, this line has nothing to fetch.</p>
+    <div class="terminal">
+      <pre><b>$</b> curl -fsSL https://farloop.dev/install.sh | sh</pre>
+      <button type="button" class="copy js-only" data-copy="curl -fsSL https://farloop.dev/install.sh | sh" aria-label="Copy the install command"><span>Copy</span></button>
+    </div>
+    <ul class="ticks">
+      <li><b>Linux and macOS.</b> On Linux, x86_64 and arm64.</li>
+      <li><b>The newest release.</b> It downloads the <code>farloop</code> command for the system it is on, and checks the download against the release's checksums.</li>
+      <li><b>Inside your home.</b> The command goes in <code>~/.local/bin</code>. The script asks for no password and writes nothing outside your home.</li>
+      <li><b>Short enough to read.</b> You can <a href="../install.sh">read it first</a>.</li>
+    </ul>
+    <div data-released hidden>
+      <p>Or take the file yourself:</p>
+      <p class="files">
+        <a class="pill tonal small" href="https://github.com/farloop/farloop/releases" data-asset="command-linux-x86_64" data-missing="Linux, x86_64: not in this release">Linux, x86_64</a>
+        <a class="pill tonal small" href="https://github.com/farloop/farloop/releases" data-asset="command-linux-aarch64" data-missing="Linux, arm64: not in this release">Linux, arm64</a>
+        <a class="pill tonal small" href="https://github.com/farloop/farloop/releases" data-asset="command-macos" data-missing="macOS: not in this release">macOS</a>
+      </p>
+    </div>
+    <p>On a computer with a screen, take the app instead: the <code>farloop</code> command comes with it. The apps are on the <a href="../#download">first page</a>.</p>
+  </section>
+
+  <section id="other" class="chapter prose">
+    <h2 class="display">Other ways to connect.</h2>
+    <p class="intro">Most people need neither. Both are here for when a machine has to stand by itself.</p>
+    <details class="fold" id="tunnel">
+      <summary><b>Pair a machine by itself, from its terminal</b><span>With a code drawn in the terminal: through Farloop's relay, or through a tunnel with no relay at all.</span></summary>
+      <div>
+        <p>A machine can also pair with your phone by itself. Plain <code>farloop pair</code> goes through Farloop's relay. With <code>--tunnel</code> there is no relay at all: Farloop opens a tunnel to the machine and the phone connects through that.</p>
+        <div class="terminal">
+          <pre><em># the default tunnel is a Cloudflare quick tunnel: no account, but cloudflared must be installed</em>
+<b>$</b> farloop pair --tunnel
+<em># the tunnel's address, and whether the phone can reach it</em>
+<b>$</b> farloop status</pre>
+        </div>
+        <p>Scan the code with Farloop on your phone. Two things differ from a relay:</p>
+        <ul>
+          <li><b>A quick tunnel's address is new each time it starts.</b> After the machine or Farloop restarts, the phone needs a new code: run <code>farloop pair</code> again.</li>
+          <li><b>There is no push.</b> The phone hears of a request when the app is open. A request waits ten minutes.</li>
+        </ul>
+        <p>For an address that stays, use a tunnel of your own and tell Farloop its command, with <code>{port}</code> for the local port. With a Cloudflare tunnel routed to a name of yours, that would be the lines below. They follow <code>cloudflared</code>'s own usage text and have not been run.</p>
+        <div class="terminal">
+          <pre><b>$</b> farloop set tunnel command cloudflared tunnel --url http://127.0.0.1:{port} run my-tunnel
+<b>$</b> farloop set tunnel address https://farloop.example.com</pre>
+        </div>
+        <p>What a tunnel's operator can see is on <a href="../how-it-works/#middle">the page that goes into detail</a>.</p>
+      </div>
+    </details>
+    <details class="fold" id="relay">
+      <summary><b>Host your own relay</b><span>You do not have to: Farloop's relay is the default. Any small Linux server with Docker will do.</span></summary>
+      <div>
+        <p>Farloop's relay needs no setting up. If you would rather run the relay yourself, it is a small thing to host: a relay holds sealed messages for at most ten minutes and reads none of them.</p>
+        <ol>
+          <li>Point a DNS name at the server, for example <code>relay.example.com</code>. Ports 80 and 443 must be open: Caddy uses them to get a certificate and to serve.</li>
+          <li>Copy the repository to the server, then start the relay from <code>packaging/relay</code>.</li>
+          <li>Check that it answers, and point Farloop at it.</li>
+        </ol>
+        <div class="terminal">
+          <pre><em># on the server, in packaging/relay</em>
+<b>$</b> cp env.example .env        <em># set RELAY_DOMAIN</em>
+<b>$</b> docker compose up -d --build
+<b>$</b> curl https://relay.example.com/healthz
+ok
+<em># on your computer</em>
+<b>$</b> farloop set relay wss://relay.example.com/v1
+<b>$</b> farloop pair</pre>
+        </div>
+        <p>Without push settings the relay still carries sign-ins, and phones get them when the app is opened. The rest, with push, is in the <a href="https://github.com/farloop/farloop/blob/main/packaging/relay/README.md" rel="noopener">relay's own instructions</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="commands" class="chapter prose">
+    <h2 class="display">Commands.</h2>
+    <h3>Sign-ins</h3>
+    <dl class="rows">
+      <div><dt><code>farloop run [--phone|--local] [--codes] -- &lt;command…&gt;</code></dt>
+      <dd>Run a command with its browser pointed at Farloop. <code>--phone</code> sends its sign-in to the phone even if you are at the computer, <code>--local</code> keeps it there.</dd></div>
+      <div><dt><code>farloop open &lt;url&gt; [--wait] [--phone|--local] [--json]</code></dt>
+      <dd>Hand over one address a program wants opened. With <code>--wait</code> it stays until the sign-in ends, and exits 0 only if the tool took the result.</dd></div>
+    </dl>
+    <h3>Machines with no screen</h3>
+    <dl class="rows">
+      <div><dt><code>farloop remote add &lt;name&gt;</code><code>farloop remote list</code><code>farloop remote forget &lt;name&gt;</code></dt>
+      <dd>On a paired computer: make a setup key for machines that have no screen, list the keys made here by name, or take one off that list. One key sets up any number of machines. The phone keeps them until you forget the name there.</dd></div>
+      <div><dt><code>farloop join [&lt;setup key&gt;] [--replace]</code></dt>
+      <dd>On a remote machine: take the place the key was made for. With no key given, it is read from <code>FARLOOP_SETUP_KEY</code>, or asked for. <code>--replace</code> gives up a pairing the machine already has.</dd></div>
+    </dl>
+    <h3>Pairing and settings</h3>
+    <dl class="rows">
+      <div><dt><code>farloop pair [--tunnel] [--text]</code><code>farloop unpair</code></dt>
+      <dd>Show a code for the phone to scan, or as text. <code>unpair</code> forgets the paired phone.</dd></div>
+      <div><dt><code>farloop status [--json]</code></dt>
+      <dd>What is waiting, what happened recently, and whether the phone is in reach.</dd></div>
+      <div><dt><code>farloop set policy auto|phone|local</code></dt>
+      <dd>When the phone is asked: when you are away, always, or never.</dd></div>
+      <div><dt><code>farloop set relay default|wss://…|tunnel</code></dt>
+      <dd>What the phone connects through: Farloop's relay (the default), a relay of your own, or this computer behind a tunnel.</dd></div>
+      <div><dt><code>farloop set tunnel command|address|port …</code></dt>
+      <dd>How the tunnel is opened, for a tunnel of your own.</dd></div>
+      <div><dt><code>farloop daemon</code><code>farloop stop</code></dt>
+      <dd>Run Farloop's background service in the foreground, or stop it.</dd></div>
+    </dl>
+    <p class="aside"><code>farloop --help</code> has the full text.</p>
+  </section>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="../"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Farloop</a>
+  <p>A loop, pulled far.</p>
+  <nav aria-label="More">
+    <a href="../">Home</a>
+    <a href="../how-it-works/">How it works, in detail</a>
+    <a href="https://github.com/farloop/farloop" rel="noopener">GitHub</a>
+  </nav>
+  <p class="fine">This site loads nothing from anyone else: no trackers, no fonts from elsewhere. Set in <a href="../fonts/OFL.txt">Archivo</a>.</p>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

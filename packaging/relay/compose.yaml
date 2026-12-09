@@ -1,0 +1,37 @@
+# The Farloop relay on one small server, behind Caddy, which gets and renews the TLS
+# certificate by itself. See README.md in this directory for the steps.
+#
+#   cp env.example .env      # then set RELAY_DOMAIN in it
+#   docker compose up -d --build
+services:
+  relay:
+    build:
+      context: ../..
+      dockerfile: packaging/relay/Dockerfile
+    restart: unless-stopped
+    # The push settings, if any. Without them the relay still carries sign-ins, and
+    # phones get them when the app is opened.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - relay-data:/data
+      - ./secrets:/secrets:ro
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "${RELAY_HTTP_PORT:-80}:80"
+      - "${RELAY_HTTPS_PORT:-443}:443"
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:?set RELAY_DOMAIN in .env, for example relay.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  relay-data:
+  caddy-data:
+  caddy-config:

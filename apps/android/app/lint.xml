@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- The generated engine API names java.lang.ref.Cleaner (API 33), which lint cannot
+         see is guarded: it looks the class up first and falls back to JNA's cleaner on
+         older Android. The file is build output, so it is excused here, not edited. -->
+    <issue id="NewApi">
+        <ignore path="**/uniffi/**" />
+    </issue>
+</lint>

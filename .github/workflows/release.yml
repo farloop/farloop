@@ -1,0 +1,226 @@
+# Builds what people download when a version tag (v0.1.0) is pushed, and collects it in a
+# draft release for a person to read and publish.
+#
+# The Mac app is signed and notarised when these repository secrets exist, and is built
+# unsigned (for testing the workflow only) when they do not:
+#   MACOS_CERTIFICATE_P12      the Developer ID Application certificate, base64 of the .p12
+#   MACOS_CERTIFICATE_PASSWORD its password
+#   MACOS_SIGN_IDENTITY        "Developer ID Application: Name (TEAMID)"
+#   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD   for the notary service
+# The Android app is built and signed when these exist, and left out when they do not:
+#   ANDROID_KEYSTORE           the release key file, base64
+#   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+#   ANDROID_GOOGLE_SERVICES_JSON   optional: the Firebase project file, base64, for push
+# Pairing goes through Farloop's relay unless a person chooses otherwise. The repository
+# variable FARLOOP_DEFAULT_RELAY, if set, names another default relay for the build.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    name: Linux binaries (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build static binaries
+        env:
+          FARLOOP_DEFAULT_RELAY: ${{ vars.FARLOOP_DEFAULT_RELAY }}
+        run: packaging/linux/build.sh
+      - name: Pack
+        run: |
+          cp packaging/linux/farloop.service packaging/linux/farloop.desktop dist/linux-${{ matrix.arch }}/
+          tar -C dist -czf farloop-${{ github.ref_name }}-linux-${{ matrix.arch }}.tar.gz linux-${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: farloop-*.tar.gz
+
+  linux-app:
+    name: Linux app (${{ matrix.arch }})
+    # The app's packages carry the static `farloop` built above.
+    needs: linux
+    strategy:
+      matrix:
+        include:
+          # Ubuntu 22.04 is the oldest runner with the web view the app needs
+          # (WebKitGTK 4.1). What is built on it also runs on newer systems; the other
+          # way round it would not.
+          - arch: x86_64
+            runner: ubuntu-22.04
+          - arch: aarch64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop
+      - name: What the build needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf rpm
+          cargo install tauri-cli --version "^2" --locked
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: static
+      - name: Packages (.deb, .rpm, .AppImage)
+        env:
+          FARLOOP_TAG: ${{ github.ref_name }}
+        run: |
+          tar -xzf static/farloop-*.tar.gz -C static
+          apps/desktop/package.sh --cli "$PWD/static/linux-${{ matrix.arch }}/farloop"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-app-${{ matrix.arch }}
+          path: apps/desktop/dist/farloop-*
+
+  windows-app:
+    name: Windows app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            apps/desktop
+      - run: cargo install tauri-cli --version "^2" --locked
+      # The installer is for the current user and asks for no administrator rights. It is
+      # not signed yet: Windows shows its "unknown publisher" warning until it is.
+      - name: Installer
+        shell: bash
+        env:
+          FARLOOP_TAG: ${{ github.ref_name }}
+          FARLOOP_DEFAULT_RELAY: ${{ vars.FARLOOP_DEFAULT_RELAY }}
+        run: apps/desktop/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-app
+          path: apps/desktop/dist/farloop-*-setup.exe
+
+  mac:
+    name: Mac app
+    runs-on: macos-latest
+    env:
+      FARLOOP_DEFAULT_RELAY: ${{ vars.FARLOOP_DEFAULT_RELAY }}
+      HAS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE_P12 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - name: Signed and notarised
+        if: env.HAS_CERTIFICATE == 'true'
+        env:
+          CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          FARLOOP_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          FARLOOP_NOTARY_PROFILE: farloop-notary
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          # A keychain that lives for this job only, holding the signing certificate.
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(uuidgen)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -k "$password" "$keychain"
+          security list-keychains -d user -s "$keychain"
+          xcrun notarytool store-credentials "$FARLOOP_NOTARY_PROFILE" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$keychain"
+          apps/macos/release.sh
+      - name: Unsigned, when there is no certificate
+        if: env.HAS_CERTIFICATE != 'true'
+        run: |
+          FARLOOP_ARCHS="arm64 x86_64" apps/macos/build.sh
+          ditto -c -k --keepParent apps/macos/build/Farloop.app apps/macos/build/Farloop-unsigned.zip
+      - name: The command alone, for Macs with no desktop (what install.sh downloads)
+        run: |
+          mkdir -p dist/macos
+          cp apps/macos/build/Farloop.app/Contents/Helpers/farloop dist/macos/
+          COPYFILE_DISABLE=1 tar --no-xattrs -C dist -czf "farloop-${{ github.ref_name }}-macos.tar.gz" macos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: |
+            apps/macos/build/Farloop-*.dmg
+            apps/macos/build/Farloop-unsigned.zip
+            farloop-*-macos.tar.gz
+
+  android:
+    name: Android app
+    # On macOS because the build scripts are written for it; the runner brings the Android SDK.
+    runs-on: macos-latest
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+      - uses: actions/setup-java@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        if: env.HAS_KEY == 'true'
+      - uses: dtolnay/rust-toolchain@stable
+        if: env.HAS_KEY == 'true'
+        with:
+          targets: aarch64-linux-android, x86_64-linux-android
+      - name: Signed release build
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          GOOGLE_SERVICES: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON }}
+          FARLOOP_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          FARLOOP_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          FARLOOP_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cargo install cargo-ndk --locked
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          # With the Firebase project file the app is built with push; without it, without.
+          if [ -n "$GOOGLE_SERVICES" ]; then echo "$GOOGLE_SERVICES" | base64 --decode > apps/android/app/google-services.json; fi
+          FARLOOP_ANDROID_KEYSTORE="$RUNNER_TEMP/release.jks" apps/android/release.sh
+          cp apps/android/app/build/outputs/apk/release/app-release.apk "farloop-${{ github.ref_name }}-android.apk"
+          rm "$RUNNER_TEMP/release.jks"
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          name: android
+          path: farloop-*-android.apk
+
+  publish:
+    name: Draft release
+    needs: [linux, linux-app, windows-app, mac, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: files
+      - name: Checksums
+        run: cd files && sha256sum * > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: files/*

@@ -1,0 +1,54 @@
+# The Farloop app for Windows and Linux: a window, a tray icon and first run around the
+# `farloop` daemon. It is kept out of the root workspace (see `exclude` there) and has its
+# own lock file, so that the static builds of the daemon and the relay stay as they are.
+[package]
+name = "farloop-app"
+description = "Finish CLI logins from your phone"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+# Its own workspace: nothing here is built by `cargo build --workspace` at the root.
+[workspace]
+
+# On Windows the program must not be `farloop.exe`: that is the command.
+[[bin]]
+name = "farloop-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+# The one implementation of what travels over the daemon's socket.
+farloop = { path = "../../crates/farloop" }
+qrcode = { version = "0.15.0", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tauri = { version = "2.13", features = ["tray-icon"] }
+tauri-plugin-autostart = "2.7"
+tauri-plugin-clipboard-manager = "2.5"
+tauri-plugin-single-instance = "2.5"
+zeroize = "1.9.2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.191"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Asks the session bus whether the desktop shows tray icons. Already built for the
+# single-instance plugin.
+zbus = { version = "5", default-features = false, features = ["blocking-api", "tokio"] }
+
+[target.'cfg(windows)'.dependencies]
+# The user's PATH lives in the registry.
+winreg = "0.55"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[features]
+# Set by `cargo tauri build`: the window's files are served from inside the program.
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+lto = "thin"
+strip = true

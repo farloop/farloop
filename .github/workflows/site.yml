@@ -1,0 +1,45 @@
+# Publishes the homepage (the `site` folder, as it is: there is no build) to Cloudflare,
+# where farloop.dev is registered. It runs when the site changes, and when a release is
+# published, so that the download buttons point at the new files.
+#
+# To set up, once: two repository secrets, CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Without them it says so and publishes nothing. See docs/development.md, "Hosting it".
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "packaging/site/**", "scripts/site-release.mjs", "scripts/site-deploy.sh", ".github/workflows/site.yml"]
+  release:
+    types: [published, unpublished, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, and the newest wins.
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # For scripts/site-release.mjs, which asks GitHub for the latest release.
+      GITHUB_TOKEN: ${{ github.token }}
+      FARLOOP_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Say so when the secrets are missing
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN is not set, so nothing was published. See docs/development.md."
+      - name: Publish the site
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: scripts/site-deploy.sh

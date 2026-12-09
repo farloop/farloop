@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Farloop's picture for links (og.png is a 1200 by 630 picture of this page)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  .poster { width: 1200px; height: 630px; padding: 46px 70px 0; display: grid; grid-template-rows: auto 1fr; }
+  .poster .brand { font-size: 30px; gap: 11px; }
+  .loop { --r: 150px; --line: 5px; --station: 15px; width: 100%; align-self: center; display: grid !important; margin-top: -18px; }
+  .loop h1 { font-size: 76px !important; padding: 0 0 10px !important; margin: 0 !important; align-self: center; justify-self: center; text-align: center; }
+  .loop h1 br { display: inline !important; }
+  .loop-ends b { font-size: 21px; }
+  .loop-ends .note { font-size: 19px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32" fill="none">
+    <mask id="mark-gap"><rect width="32" height="32" fill="#fff"/><circle cx="26.5" cy="16" r="5.6" fill="#000"/></mask>
+    <g transform="rotate(-30 16 16)">
+      <rect x="4" y="9" width="22.5" height="14" rx="7" stroke="currentColor" stroke-width="2.8" mask="url(#mark-gap)"/>
+      <circle cx="26.5" cy="16" r="4.1" fill="var(--go)"/>
+    </g>
+  </symbol>
+</svg>
+<div class="poster">
+  <span class="brand"><svg width="44" height="44" aria-hidden="true"><use href="#mark"/></svg>Farloop</span>
+  <div class="loop" id="hero-loop">
+    <h1 class="display">Finish CLI logins <br>from your phone.</h1>
+    <svg class="loop-art" aria-hidden="true"></svg>
+    <div class="loop-ends" aria-hidden="true">
+      <div class="end"><b>Your computer</b><span class="note" data-note="left">waiting for the result</span></div>
+      <div class="end right"><b>Your phone</b><span class="note" data-note="right">the sign-in page is with you</span></div>
+    </div>
+  </div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

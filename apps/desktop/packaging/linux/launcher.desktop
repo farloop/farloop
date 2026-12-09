@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Farloop
+Comment={{comment}}
+Exec={{exec}}
+Icon={{icon}}
+StartupWMClass={{exec}}
+Terminal=false
+Categories=Utility;
+Keywords=login;sign-in;phone;cli;

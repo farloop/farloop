@@ -1,0 +1,13 @@
+# Makes Farloop the handler for web links on a Linux desktop, so it sees every CLI's login.
+#
+#   cp packaging/linux/farloop.desktop ~/.local/share/applications/
+#   farloop set browser firefox.desktop        # where ordinary links go; use your browser's entry
+#   xdg-settings set default-web-browser farloop.desktop
+[Desktop Entry]
+Type=Application
+Name=Farloop
+Comment=Sends CLI logins to your phone and passes every other link to your browser
+Exec=farloop open %u
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/http;x-scheme-handler/https;

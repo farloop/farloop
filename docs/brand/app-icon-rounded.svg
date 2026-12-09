@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- app-icon.svg with its corners rounded, for places that do not round them: a README, a web page. -->
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#17130E"/>
+    </linearGradient>
+    <mask id="gap">
+      <rect width="32" height="32" fill="#fff"/>
+      <circle cx="26.5" cy="16" r="5.6" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#night)"/>
+  <!-- The mark from mark.svg: its 32 units drawn at 21 px each, centred. -->
+  <g transform="translate(176 176) scale(21) rotate(-30 16 16)" fill="none">
+    <rect x="4" y="9" width="22.5" height="14" rx="7" stroke="#F2EFE8" stroke-width="2.8" mask="url(#gap)"/>
+    <circle cx="26.5" cy="16" r="4.1" fill="#2FD08A"/>
+  </g>
+</svg>

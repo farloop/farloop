@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>dev.farloop.mac</string>
+    <key>CFBundleName</key>
+    <string>Farloop</string>
+    <key>CFBundleDisplayName</key>
+    <string>Farloop</string>
+    <key>CFBundleExecutable</key>
+    <string>Farloop</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <!-- Farloop starts as a menu bar item, with no Dock icon. It puts itself in the Dock
+         while its main window is open, and takes itself out again when that is closed. -->
+    <key>LSUIElement</key>
+    <true/>
+    <!-- Declaring both schemes is what lets macOS offer Farloop as the default browser.
+         No document types on purpose: Farloop must not become the handler for HTML files. -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>Web links</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>http</string>
+                <string>https</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Farloop works, in detail</title>
+<meta name="description" content="What travels between your computer and your phone when Farloop carries a sign-in, what never leaves the computer, how the two are paired, what a relay or a tunnel can see, and what is not done yet.">
+<meta name="theme-color" content="#E3EAF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://farloop.dev/how-it-works/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://farloop.dev/how-it-works/">
+<meta property="og:title" content="How Farloop works, in detail">
+<meta property="og:description" content="What travels between your computer and your phone, what never leaves the computer, and what is not done yet.">
+<meta property="og:image" content="https://farloop.dev/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var d=document.documentElement,t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")d.dataset.theme=t;d.classList.add("js")})()</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32" fill="none">
+    <mask id="mark-gap"><rect width="32" height="32" fill="#fff"/><circle cx="26.5" cy="16" r="5.6" fill="#000"/></mask>
+    <g transform="rotate(-30 16 16)">
+      <rect x="4" y="9" width="22.5" height="14" rx="7" stroke="currentColor" stroke-width="2.8" mask="url(#mark-gap)"/>
+      <circle cx="26.5" cy="16" r="4.1" fill="var(--go)"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Farloop, home"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg>Farloop</a>
+  <nav aria-label="Site">
+    <a href="../#how">How it works</a>
+    <a href="../servers/">Servers</a>
+    <a href="./" aria-current="page">The details</a>
+    <a class="pill small" href="../#download">Download</a>
+  </nav>
+</header>
+
+<main>
+<section class="page-head">
+  <p class="eyebrow">How it works, in detail</p>
+  <h1 class="display">What Farloop carries, and what it never sees.</h1>
+  <p class="lede">This is the full account: what travels between your computer and your phone, what stays where it is, and what is not finished. The short version is on the <a href="../">first page</a>.</p>
+</section>
+
+<section id="flow" class="band">
+  <div class="sect">
+    <h2 class="display">One sign-in, from start to finish.</h2>
+    <div class="prose">
+      <p>Command-line tools sign you in through a page in the browser. The page ends by redirecting to an address on <code>localhost</code>, where the tool is listening for the result. When that page opens on a computer nobody is sitting at, the tool waits until somebody is back.</p>
+      <div class="terminal" role="img" aria-label="A terminal: claude auth login is waiting for a browser sign-in on a computer nobody is at. Farloop has sent it to the phone.">
+        <div class="bar"><i></i><i></i><i></i><span>agent@build-box</span></div>
+        <pre><b>$</b> claude auth login
+<em># the tool opens a sign-in page and waits</em>
+<em># for it to come back to localhost</em>
+<em># nobody is at this computer</em>
+<span class="sent"><svg width="14" height="14" aria-hidden="true"><use href="#mark"/></svg> sent to your phone · 9:54 left</span></pre>
+      </div>
+      <p>Forwarding the port over SSH helps when you are at a second computer. It does not put the page on the phone in your pocket, where your passkeys are.</p>
+    </div>
+  </div>
+  <ol class="steps">
+    <li>
+      <svg class="track mini" data-track="sending" aria-hidden="true"></svg>
+      <h3>A login starts</h3>
+      <p>A tool asks the system to open a sign-in page. Farloop sees it. There is no plug-in, and nothing to change in the tool.</p>
+    </li>
+    <li>
+      <svg class="track mini" data-track="out" aria-hidden="true"></svg>
+      <h3>It goes out</h3>
+      <p>At the computer, the page opens there as usual. When you are away, its address goes to your phone, sealed end to end.</p>
+    </li>
+    <li>
+      <svg class="track mini" data-track="returning" aria-hidden="true"></svg>
+      <h3>You sign in</h3>
+      <p>On the phone, in the system's own sign-in browser, with your passkeys and biometrics. Farloop never touches the page.</p>
+    </li>
+    <li>
+      <svg class="track mini" data-track="closed" aria-hidden="true"></svg>
+      <h3>It comes back</h3>
+      <p>The page ends on a <code>localhost</code> address. The app catches it on the phone, and Farloop replays it to the tool that was waiting.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="who" class="band">
+  <div class="sect">
+    <h2 class="display">Computer or phone.</h2>
+    <div class="prose">
+      <p>Farloop decides for each sign-in where it should open:</p>
+      <ul>
+        <li><b>The phone</b>, when the screen is locked, the display is asleep, or the machine has no desktop at all.</li>
+        <li><b>The computer's own browser</b>, when the keyboard or the mouse was used in the last minute.</li>
+        <li><b>Both</b>, in between. The first to finish wins.</li>
+      </ul>
+      <p>You can change this to "always the phone" or "never the phone". A request that reaches the phone waits ten minutes, then expires.</p>
+    </div>
+  </div>
+</section>
+
+<section id="travels" class="band">
+  <div class="sect">
+    <h2 class="display">Two addresses travel. Nothing else.</h2>
+    <div class="prose">
+      <p>The address of the sign-in page goes to the phone. The <code>localhost</code> address that the page ends on comes back, and Farloop replays it to the tool's own listener. Both travel sealed between the two paired devices.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>The tool stays the client</h3>
+          <p>Farloop registers no OAuth client and stores no token. The tool makes the exchange itself and keeps what it gets.</p>
+        </article>
+        <article class="card">
+          <h3>Nobody signs in for you</h3>
+          <p>Farloop never touches a consent screen and never handles a password. A person signs in, on the computer or on the phone.</p>
+        </article>
+        <article class="card">
+          <h3>Paired once, sealed always</h3>
+          <p>A QR code pairs the two devices. What sits in the middle sees mailbox IDs, sizes and timing, and no address.</p>
+        </article>
+        <article class="card">
+          <h3>Only logins it saw start</h3>
+          <p>A result is replayed only if it matches a login Farloop itself saw begin, on this computer, from a program that is still listening.</p>
+        </article>
+      </div>
+      <h3>Codes to type</h3>
+      <div class="pair">
+        <div>
+          <p>Some tools print a short code to type on a web page instead, as <code>gh auth login</code> does. There is nothing to carry back. Started with <code>farloop run</code>, the tool's output is read for the code and the page's address, and both go to the phone. The tool finishes by itself.</p>
+          <p>Farloop takes a code only from the output of a command it started itself.</p>
+        </div>
+        <figure class="figure tall">
+          <img src="../img/ios-device-code.webp" width="600" height="1305" alt="The iPhone app showing a code for gh auth login to enter at github.com." loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stays" class="band">
+  <div class="sect">
+    <h2 class="display">What never leaves the computer.</h2>
+    <div class="prose">
+      <ul>
+        <li><b>The tokens.</b> The address that comes back holds a one-time code. The tool trades it for its tokens itself, and Farloop is not part of that exchange.</li>
+        <li><b>The PKCE verifier.</b> With PKCE, which Claude Code and Codex use, the one-time code is worthless without the verifier, and the verifier never leaves the tool.</li>
+        <li><b>Your password and your passkeys.</b> You use them on the site's own page, in a real browser. Farloop never fills a field or presses a button there.</li>
+        <li><b>The addresses themselves.</b> Farloop writes no URL, code or <code>state</code> to disk or to a log. Its log holds the sign-in site, the program's name, the time and the outcome.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="band">
+  <div class="sect">
+    <h2 class="display">The two rules.</h2>
+    <div class="prose">
+      <p>The whole boundary is two decisions. Both live in one small library that the computer and both phone apps share, and both are under test.</p>
+      <ol>
+        <li><b>Which addresses are sign-ins.</b> Only an <code>https</code> address with exactly one <code>redirect_uri</code> on loopback, one <code>state</code> and <code>response_type=code</code>, while a program of yours is listening on that port. Everything else is an ordinary link and goes to your browser untouched. The phone reads each request with the same rule, so a computer cannot make it open anything else.</li>
+        <li><b>Which results are replayed.</b> Only one for a login Farloop itself saw start, with the same origin, path and <code>state</code>, sent to the program that was listening when the login started and still is, and only once.</li>
+      </ol>
+      <p>A link in a web page or in an email cannot put a request on your phone: that takes a program listening on your computer.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pairing" class="band">
+  <div class="sect">
+    <h2 class="display">Pairing and encryption.</h2>
+    <div class="prose">
+      <div class="pair">
+        <div>
+          <p>The computer shows a QR code and the phone scans it. The code holds the address to meet at, the computer's public key and a one-time secret. It is shown and never stored, works for two minutes, and is used up by the first phone.</p>
+          <p>Pairing is a Noise handshake (<code>IKpsk1</code>) keyed by that secret. Every sign-in then runs a handshake of its own (<code>KK</code>) between the two paired keys. Keys are fresh for each sign-in, so a key stolen later does not open what was sent before.</p>
+          <p>The ciphers are X25519, ChaCha20-Poly1305 and BLAKE2s, through the <code>snow</code> library.</p>
+        </div>
+        <figure class="figure">
+          <img src="../img/mac-pairing.webp" width="680" height="1075" alt="The Mac app's pairing window: a QR code under the words Close the first loop." loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <h3>Where the keys are kept</h3>
+      <p>On the computer, in files only your user can read. On the iPhone, in the Keychain. On Android, in a file sealed with a key from the Android Keystore.</p>
+    </div>
+  </div>
+</section>
+
+<section id="middle" class="band">
+  <div class="sect">
+    <h2 class="display">What sits in the middle.</h2>
+    <div class="prose">
+      <p>The phone has to reach the computer somehow. There are two ways, and neither can read a sign-in.</p>
+      <h3>A relay</h3>
+      <p>Unless you choose otherwise, the apps use Farloop's relay, and there is nothing to set up. You can also run a relay of your own and name it in Settings. A relay is a small server that holds sealed messages for at most ten minutes. It has no accounts. It sees mailbox IDs that are hashes, sizes padded to a fixed step, timing, IP addresses and the phone's push token. It can drop or delay a sign-in. It cannot read or forge one.</p>
+      <p>When the relay wakes your phone, the notification says only "open Farloop". It never names a site, a computer or a command.</p>
+      <h3>Or a tunnel, and no relay</h3>
+      <p>The computer can be its own relay behind a tunnel: by default a Cloudflare quick tunnel, which needs no account. The tunnel's operator then stands where a relay's operator would, and sees the same. The relay on the computer serves only its own pairing, so someone who finds the address can leave nothing there. An address is used only once it is proven to lead back to the computer.</p>
+      <p>A tunnel has two costs. A quick tunnel gets a new address each time it starts, and the phone then scans a new code. And there is no push: the phone hears of a request when the app is open.</p>
+      <p>Setting either up from a terminal, and hosting a relay yourself, is on <a href="../servers/">Farloop on servers</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="phone" class="band">
+  <div class="sect">
+    <h2 class="display">On the phone.</h2>
+    <div class="prose">
+      <ul>
+        <li><b>The system's own sign-in browser.</b> On the iPhone that is <code>ASWebAuthenticationSession</code>, with Safari's session. On Android it is an Auth Tab or a Custom Tab of your browser. A sign-in page never opens in a web view inside the app, so the app cannot read it.</li>
+        <li><b>A short listen.</b> The app listens on the phone's own loopback only while that browser is open, and checks every request against the login before it sends anything back.</li>
+        <li><b>Nothing kept.</b> The app stores neither address. Its list of recent sign-ins holds the site, the command's name, the computer, the result and the time.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="remote" class="band">
+  <div class="sect">
+    <h2 class="display">Machines with no screen.</h2>
+    <div class="prose">
+      <p>A server cannot show a code to scan. Machines like it are added from the Farloop app on a computer you have already paired, under a name you choose, and you approve that on your phone. The app then gives you a setup key to run on each machine.</p>
+      <p>One key sets up as many machines as you like: put it in the image your agents' boxes are made from, and each box is paired when it starts. They share the name on your phone, each request says which machine it comes from, and each machine gets its own answers in a mailbox of its own.</p>
+      <p>That key works like a password for those machines: whoever has it can ask your phone to sign in under their name, and nothing more. It is shown once, it goes through a relay and not through a tunnel, and forgetting the name in the phone app stops every machine set up with it. The steps are on <a href="../servers/">Farloop on servers</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="limits" class="band">
+  <div class="sect">
+    <h2 class="display">Not done, or not tested yet.</h2>
+    <div class="prose">
+      <p class="notice">Farloop is new. Nobody outside the project has reviewed its security.</p>
+      <ul>
+        <li><b>Tools.</b> A Claude Code sign-in has been carried from start to finish. Codex, gcloud and the other tools that sign in the same way are built to the same pattern and have not been tried.</li>
+        <li><b>Windows and Linux.</b> Both desktop apps are previews. The Windows app has not run on a real PC yet.</li>
+        <li><b>Real phones.</b> The phone apps have run in Apple's simulator and in the Android emulator. Scanning with a real camera and a push to a real phone are still to be tried.</li>
+        <li><b>Keys on the computer.</b> They are in files only your user can read, not yet in the system's keychain. Another program running as you can read them. Such a program can already do worse.</li>
+        <li><b>An unlocked phone in someone else's hands</b> can answer a request. Each request names the site, the command and the computer, and expires after ten minutes.</li>
+        <li><b>Forgetting a computer on the phone does not tell the computer.</b> Run <code>farloop unpair</code> there too.</li>
+        <li><b>Sign-ins that post a form.</b> <code>az login</code> does this by default. There is no address to carry, so those stay in the computer's browser.</li>
+        <li><b>Expired logins.</b> Claude Code and Codex do not open a sign-in page when a login expires: they stop with an error. Whatever supervises the run has to start the login again.</li>
+      </ul>
+      <p>The same account, kept with the code: <a href="https://github.com/farloop/farloop/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> and <a href="https://github.com/farloop/farloop/blob/main/ARCHITECTURE.md" rel="noopener">ARCHITECTURE.md</a>. To report a vulnerability, use the repository's Security tab on GitHub, privately.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="../"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Farloop</a>
+  <p>A loop, pulled far.</p>
+  <nav aria-label="More">
+    <a href="../">Home</a>
+    <a href="../servers/">Farloop on servers</a>
+    <a href="https://github.com/farloop/farloop" rel="noopener">GitHub</a>
+  </nav>
+  <p class="fine">This site loads nothing from anyone else: no trackers, no fonts from elsewhere. Set in <a href="../fonts/OFL.txt">Archivo</a>.</p>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

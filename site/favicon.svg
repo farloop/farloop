@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Farloop's mark (docs/brand/mark.svg), a little heavier for small sizes. -->
+  <style>.l{stroke:#14161A}.p{fill:#00A865}@media (prefers-color-scheme:dark){.l{stroke:#F2EFE8}.p{fill:#2FD08A}}</style>
+  <defs><mask id="g"><rect width="32" height="32" fill="#fff"/><circle cx="26.5" cy="16" r="6" fill="#000"/></mask></defs>
+  <g transform="rotate(-30 16 16)">
+    <rect class="l" x="4" y="9" width="22.5" height="14" rx="7" stroke-width="3.2" mask="url(#g)"/>
+    <circle class="p" cx="26.5" cy="16" r="4.5"/>
+  </g>
+</svg>

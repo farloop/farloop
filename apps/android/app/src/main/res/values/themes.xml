@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window before Compose draws: the middle colour of the screen gradient, which
+         ui/Screens.kt then draws over it from edge to edge. -->
+    <style name="Theme.Farloop" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- The launch screen: the mark on the middle colour, then the theme above. -->
+    <style name="Theme.Farloop.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/window</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.Farloop</item>
+    </style>
+</resources>

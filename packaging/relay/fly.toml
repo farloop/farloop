@@ -1,0 +1,38 @@
+# The Farloop relay on Fly.io: one small machine that is never stopped, with a small disk
+# for the push registrations. Fly ends TLS and passes plain WebSocket on to the relay, as
+# Caddy does in compose.yaml. See README.md in this directory, "On Fly.io".
+#
+# Publish with scripts/relay-deploy.sh, which runs from the repository root: the image is
+# built from the whole workspace, so the build needs the root as its context.
+app = "farloop-relay"
+primary_region = "cdg"
+
+[build]
+  # Relative to this file.
+  dockerfile = "Dockerfile"
+
+[mounts]
+  source = "relay_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  # Envelopes wait in memory, so a machine that stops loses the sign-ins under way.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+
+[[restart]]
+  policy = "always"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

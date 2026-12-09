@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farloop: finish CLI logins from your phone</title>
+<meta name="description" content="When an agent on your computer needs you to sign in and you are away, Farloop sends the sign-in to your phone. You approve it there, and the agent carries on.">
+<meta name="theme-color" content="#E3EAF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://farloop.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://farloop.dev/">
+<meta property="og:title" content="Farloop: finish CLI logins from your phone">
+<meta property="og:description" content="An agent on your computer needs you to sign in, and you are away. Farloop sends the sign-in to your phone. You approve it there, and the agent carries on.">
+<meta property="og:image" content="https://farloop.dev/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- For looking at one theme whatever the system says: add ?theme=dark or ?theme=light.
+     For looking at the page as another system sees it: add ?os=windows (see site.js). -->
+<script>(function(){var d=document.documentElement,t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")d.dataset.theme=t;d.classList.add("js");setTimeout(function(){if(!d.dataset.release)d.dataset.release="unknown"},2500)})()</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32" fill="none">
+    <mask id="mark-gap"><rect width="32" height="32" fill="#fff"/><circle cx="26.5" cy="16" r="5.6" fill="#000"/></mask>
+    <g transform="rotate(-30 16 16)">
+      <rect x="4" y="9" width="22.5" height="14" rx="7" stroke="currentColor" stroke-width="2.8" mask="url(#mark-gap)"/>
+      <circle cx="26.5" cy="16" r="4.1" fill="var(--go)"/>
+    </g>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none"><path d="M7 12.5l3.5 3.5L17.5 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Farloop, home"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg>Farloop</a>
+  <nav aria-label="Site">
+    <a href="#how">How it works</a>
+    <a href="servers/">Servers</a>
+    <a href="how-it-works/">The details</a>
+    <a class="pill small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow">An app for your computer and your phone</p>
+  <div class="loop" id="hero-loop" data-stage="out">
+    <h1 class="display">Finish CLI logins <br>from your phone.</h1>
+    <svg class="loop-art" aria-hidden="true"></svg>
+    <div class="loop-ends" aria-hidden="true">
+      <div class="end"><b>Your computer</b><span class="note" data-note="left">Claude Code is waiting</span></div>
+      <div class="end right"><b>Your phone</b><span class="note" data-note="right">claude.ai is with you</span></div>
+    </div>
+  </div>
+  <p class="lede">When an agent on your computer needs you to sign in and you are away, Farloop sends the sign-in to your phone. You approve it there, and the agent carries on.</p>
+  <div class="actions" data-await>
+    <a class="pill" href="#download" data-download="primary">Get Farloop</a>
+    <a class="pill tonal" href="#how" data-download="second">See how it works</a>
+  </div>
+  <p class="fine" data-version data-await>For Mac, Windows and Linux, with an app for iPhone and Android.</p>
+</section>
+
+<section id="how" class="band">
+  <h2 class="display">How it works.</h2>
+  <ol class="story">
+    <li>
+      <!-- A drawing of the desktop app. To show a real screenshot instead, name its file
+           in `pictures` at the top of site.js. -->
+      <figure class="shot desk" data-picture="desktop">
+        <div class="win lit" role="img" aria-label="The Farloop window on the computer, on its Home tab. The loop runs from the computer, build-box, to the phone. It says: Waiting for your phone. A sign-in for claude.ai is with the phone, with 9 minutes 54 seconds left.">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="name">Farloop</span><span></span></div>
+          <div class="body">
+            <div class="tabs"><div class="set"><span class="on">Home</span><span>Devices</span><span>Settings</span></div></div>
+            <div class="panel"><svg class="track" data-track="out" data-w="334" data-r="26" data-sw="2.8" data-st="8" data-time="9:54 left" data-left="build-box|claude auth login" data-right="iPhone|claude.ai is with it"></svg></div>
+            <p class="head display">Waiting for your phone.</p>
+            <p class="line">A sign-in for claude.ai is with your phone.</p>
+            <p class="label">Sign in on the phone</p>
+            <div class="set full"><span class="on">When I'm away</span><span>Always</span><span>Never</span></div>
+            <p class="label">Recent</p>
+            <div class="row"><span class="mark"><svg><use href="#check"/></svg></span><div><b>claude.ai</b><span>Signed in · claude auth login</span></div><span>Yesterday</span></div>
+          </div>
+        </div>
+      </figure>
+      <h3>An agent asks you to sign in</h3>
+      <p>Farloop is on your computer and notices. If you are away, it sends the sign-in to your phone.</p>
+    </li>
+    <li>
+      <!-- A drawing of the phone app's request screen. A real screenshot can take its
+           place the same way: `pictures.request` in site.js. -->
+      <figure class="shot device">
+        <div class="screen lit" data-picture="request">
+          <div class="ui" role="img" aria-label="The request on the phone: claude auth login on build-box wants you to sign in at claude.ai, with 9 minutes 54 seconds left. Two buttons: Continue to sign in, and Deny.">
+            <div class="status"><b>09:41</b><svg viewBox="0 0 79 13" fill="currentColor"><rect x="0" y="8.5" width="3" height="4" rx=".9"/><rect x="4.7" y="6" width="3" height="6.5" rx=".9"/><rect x="9.4" y="3.5" width="3" height="9" rx=".9"/><rect x="14.1" y=".5" width="3" height="12" rx=".9"/><path d="M23.6 5a10.6 10.6 0 0 1 14.8 0M26.3 7.8a6.8 6.8 0 0 1 9.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="31" cy="10.9" r="1.6"/><rect x="48.6" y=".9" width="24" height="11.2" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="50.4" y="2.7" width="20.4" height="7.6" rx="2.1"/><rect x="74.2" y="4.4" width="1.6" height="4.2" rx=".8" fill-opacity=".45"/></svg></div>
+            <p class="cap">Sign-in request</p>
+            <p class="ask"><code>claude auth login</code> on <b>build-box</b> wants you to sign in at</p>
+            <p class="host display">claude.ai</p>
+            <svg class="track" data-track="out" data-w="354" data-time="9:54 left" data-left="build-box|waiting for the result" data-right="This phone|it is with you"></svg>
+            <p class="hint">Check that this is the site you expect. You sign in on its own page, in this phone's browser. Farloop only carries the result back.</p>
+            <div class="buttons"><span class="on">Continue to sign in</span><span>Deny</span></div>
+          </div>
+        </div>
+      </figure>
+      <h3>Your phone asks you</h3>
+      <p>It names the site, the agent and the computer. You sign in on the site's own page, in your phone's browser.</p>
+    </li>
+    <li>
+      <figure class="shot device">
+        <div class="screen"><img src="img/ios-result.webp" width="600" height="1305" alt="The iPhone app after the sign-in. It says: Signed in. The loop is closed. claude on build-box has what it needs." loading="lazy" decoding="async"></div>
+      </figure>
+      <h3>The agent carries on</h3>
+      <p>The result goes back to the agent that was waiting. The loop is closed.</p>
+    </li>
+  </ol>
+  <p class="aside">At your computer? Nothing changes. The sign-in page opens there, as it always did.</p>
+</section>
+
+<section id="safe" class="band">
+  <h2 class="display wide">It asks. You decide.</h2>
+  <p class="intro">Farloop moves a sign-in from your computer to your phone, and the result back. It does nothing else.</p>
+  <div class="proofs">
+    <article class="proof ask">
+      <div class="exhibit" aria-hidden="true">
+        <div class="stack">
+          <div class="request"><span class="live"></span><span class="site">claude.ai</span><span class="no">Deny</span><span class="yes">Continue</span></div>
+          <span class="under"></span>
+          <span class="under"></span>
+        </div>
+      </div>
+      <h3>You approve every sign-in</h3>
+      <p>Each request names the site, the agent and the computer. Nothing goes ahead until you say so, on your own phone.</p>
+    </article>
+    <article class="proof secret">
+      <div class="exhibit" aria-hidden="true">
+        <span class="label">Password</span>
+        <span class="field"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="caption">Typed on the site's own page. Farloop is not on it.</span>
+      </div>
+      <h3>It never sees your passwords</h3>
+      <p>You sign in on the site's own page. Farloop sees neither your password nor the keys your agents receive.</p>
+    </article>
+    <article class="proof sealed">
+      <div class="exhibit" aria-hidden="true">
+        <div class="pipe"><span class="end ring"></span><span class="cipher"><span><b>7f3a c2e9 04b1 a8d6 e15c 9b70 3d4e f182 6a05 b9c7 20de 5f61 8e3b 41c8 d07a 7f3a c2e9 04b1 a8d6 e15c 9b70 3d4e f182 6a05 b9c7 20de 5f61 8e3b 41c8 d07a </b></span></span><span class="end dot"></span></div>
+        <div class="ends"><span>Your computer</span><span>Your phone</span></div>
+      </div>
+      <h3>Encrypted all the way</h3>
+      <p>Everything between your computer and your phone is encrypted. Only those two can read it.</p>
+    </article>
+    <article class="proof usual">
+      <div class="exhibit" aria-hidden="true">
+        <span class="way on"><svg viewBox="0 0 64 64"><path d="M8 22v-6a8 8 0 0 1 8-8h6M42 8h6a8 8 0 0 1 8 8v6M56 42v6a8 8 0 0 1-8 8h-6M22 56h-6a8 8 0 0 1-8-8v-6"/><path d="M24 25v5M40 25v5M23.5 39.5c2.3 2.8 5.2 4.2 8.5 4.2s6.2-1.4 8.5-4.2"/></svg></span>
+        <span class="way"><svg viewBox="0 0 64 64"><path d="M11 44c.8-4 1-8 1-12a20 20 0 0 1 36.2-11.7M52 31c0 6-.4 10.5-1.5 15M19.5 52c.4-6.5.5-13 .5-20a12 12 0 0 1 24 0c0 5.5-.3 10.5-1.2 15.5M27.5 56c.5-8 .5-16 .5-24a4 4 0 0 1 8 0c0 9-.5 17-2 24"/></svg></span>
+        <span class="way"><svg viewBox="0 0 64 64"><circle cx="21" cy="43" r="11"/><path d="M29 35l25-25M44 20l7 7M51 13l4.5 4.5"/></svg></span>
+      </div>
+      <h3>Passkeys and Face ID just work</h3>
+      <p>The page opens in your phone's own browser, so your passkeys, saved passwords and Face ID or fingerprint work as usual. Farloop never touches it.</p>
+    </article>
+  </div>
+  <p class="notice">Farloop is new, and nobody outside the project has reviewed its security yet. What it does and does not see is written down in full: <a href="how-it-works/">how it works, in detail</a>.</p>
+</section>
+
+<section id="servers" class="band">
+  <div class="split">
+    <div>
+      <h2 class="display">Agents on a server? Those too.</h2>
+      <p class="intro">Agents often run on servers and in cloud boxes that have no screen. Add them from the Farloop app, paste what it gives you on each machine, and their sign-ins come to your phone. One key sets up as many machines as you like.</p>
+      <a class="pill tonal" href="servers/">Farloop on servers</a>
+    </div>
+    <figure class="shot desk small">
+      <div class="win narrow lit" role="img" aria-label="A Farloop window that says: Add remote machines. Give them a name you will recognise on your phone. The name typed is agent-boxes. Two buttons: Cancel and Continue.">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="name">Farloop</span><span></span></div>
+        <div class="body">
+          <p class="head display">Add remote machines.</p>
+          <p class="line">Give them a name you will recognise on your phone.</p>
+          <p class="field">agent-boxes</p>
+          <div class="buttons"><span>Cancel</span><span class="on">Continue</span></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="download" class="band">
+  <h2 class="display wide">Get Farloop.</h2>
+  <p class="intro">One app on your computer, one on your phone. You pair them once, by scanning a code.</p>
+  <p class="notice" data-unreleased hidden>The first release is being prepared, so there is nothing to download yet.</p>
+  <div class="downloads">
+    <article class="card yours" data-system="mac">
+      <div class="peek mac" aria-hidden="true">
+        <div class="menubar"><i></i><i></i><i></i><svg width="15" height="15"><use href="#mark"/></svg><span>9:41</span></div>
+        <div class="frame"><img class="in-light" src="img/dl-mac-light.webp" width="696" height="470" alt="" loading="lazy" decoding="async"><img class="in-dark" src="img/dl-mac-dark.webp" width="696" height="470" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <p class="cap">Computer</p>
+      <h3>Mac</h3>
+      <p>Lives in the menu bar. For macOS 13 or later, on Apple silicon and Intel.</p>
+      <a class="pill tonal" href="https://github.com/farloop/farloop/releases" data-asset="mac" data-await>Download for Mac</a>
+      <p class="fine" data-brew hidden>or <code data-brew-line></code></p>
+    </article>
+    <article class="card" data-system="windows">
+      <div class="peek windows" aria-hidden="true">
+        <div class="frame"><div class="titlebar"><svg width="13" height="13"><use href="#mark"/></svg><span>Farloop</span><b>&#8211;</b><b>&#9633;</b><b>&#215;</b></div><img class="in-light" src="img/dl-windows-light.webp" width="800" height="470" alt="" loading="lazy" decoding="async"><img class="in-dark" src="img/dl-windows-dark.webp" width="800" height="470" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <p class="cap">Computer</p>
+      <h3>Windows <span class="tag">Preview</span></h3>
+      <p>The same app, for a PC. It is new: expect rough edges.</p>
+      <a class="pill tonal" href="https://github.com/farloop/farloop/releases" data-asset="windows" data-await>Download for Windows</a>
+    </article>
+    <article class="card" data-system="linux" id="linux">
+      <div class="peek linux" aria-hidden="true">
+        <div class="frame"><img class="in-light" src="img/dl-linux-light.webp" width="722" height="430" alt="" loading="lazy" decoding="async"><img class="in-dark" src="img/dl-linux-dark.webp" width="722" height="430" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <p class="cap">Computer</p>
+      <h3>Linux <span class="tag">Preview</span></h3>
+      <p>The same app, for a Linux desktop. It is new: expect rough edges.</p>
+      <div data-released hidden>
+        <div class="seg" role="radiogroup" aria-label="Which package">
+          <label><input type="radio" name="linux-package" value="deb" checked><span>.deb</span></label>
+          <label><input type="radio" name="linux-package" value="rpm"><span>.rpm</span></label>
+          <label><input type="radio" name="linux-package" value="AppImage"><span>AppImage</span></label>
+        </div>
+        <p class="fine"><span data-machine>For Intel or AMD.</span> <button type="button" class="textlink" data-machine-other>On Arm instead?</button></p>
+      </div>
+      <a class="pill tonal" href="https://github.com/farloop/farloop/releases" data-asset="linux" data-await>Download for Linux</a>
+    </article>
+    <article class="card phone" data-system="ios">
+      <div class="peek iphone" aria-hidden="true">
+        <div class="frame"><img class="in-light" src="img/dl-iphone-light.webp" width="480" height="520" alt="" loading="lazy" decoding="async"><img class="in-dark" src="img/dl-iphone-dark.webp" width="480" height="520" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <p class="cap">Phone</p>
+      <h3>iPhone</h3>
+      <p>You sign in with your iPhone's own browser, your passkeys and Face ID. For iOS 17.4 or later.</p>
+      <a class="pill tonal" data-store="testflight" aria-disabled="true">TestFlight, soon</a>
+    </article>
+    <article class="card phone" data-system="android">
+      <div class="peek android" aria-hidden="true">
+        <div class="frame"><img class="in-light" src="img/dl-android-light.webp" width="480" height="520" alt="" loading="lazy" decoding="async"><img class="in-dark" src="img/dl-android-dark.webp" width="480" height="520" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <p class="cap">Phone</p>
+      <h3>Android</h3>
+      <p>You sign in with your own browser, your passkeys and your fingerprint. For Android 10 or later<span data-apk>, as an APK file that you install yourself</span>.</p>
+      <a class="pill tonal" href="https://github.com/farloop/farloop/releases" data-asset="android" data-store="play" data-await>Download for Android</a>
+    </article>
+    <article class="card" data-system="cli">
+      <div class="peek term" aria-hidden="true">
+        <pre><b>$</b> curl -fsSL https://farloop.dev/install.sh | sh
+Installed farloop 0.1.0 in ~/.local/bin
+<b>$</b> farloop join flkey1_p4S1N6h&#8230;
+This machine is paired with Pixel 9.
+<b>$</b> farloop run -- claude auth login
+<i>sign-in at claude.ai sent to the phone</i></pre>
+      </div>
+      <p class="cap">Terminal</p>
+      <h3>Command line</h3>
+      <p>The <code>farloop</code> command by itself, for servers and the boxes agents run in. It comes with the desktop apps too.</p>
+      <button type="button" class="pill tonal js-only" data-copy="curl -fsSL https://farloop.dev/install.sh | sh" data-released hidden><span>Copy the install line</span></button>
+      <a class="pill tonal" aria-disabled="true" data-unreleased hidden>Coming soon</a>
+      <p class="fine"><a href="servers/">Farloop on servers</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <h2 class="display">Questions.</h2>
+  <div class="faq">
+    <details>
+      <summary>Which agents does it work with?</summary>
+      <p>Coding agents and command-line tools that sign you in by opening a page in your browser. Claude Code has been carried from start to finish. Others that sign in the same way, such as Codex and gcloud, are built to the same pattern and have not been tried yet.</p>
+    </details>
+    <details>
+      <summary>What do I need?</summary>
+      <p>Farloop on the computer where your agents run, and Farloop on your phone. The computer shows a code, the phone scans it, and the two are paired.</p>
+    </details>
+    <details>
+      <summary>What happens when I am at my computer?</summary>
+      <p>Nothing changes. The sign-in page opens on the computer, as it always did. You can also choose to always use the phone, or never.</p>
+    </details>
+    <details>
+      <summary>Why does it ask to be my default browser?</summary>
+      <p>Agents open a web page to sign you in. To see that page, Farloop has to be the default browser. Your links still open in the browser you use, as before. You can also say no, and start an agent through the <code>farloop</code> command instead.</p>
+    </details>
+    <details>
+      <summary>Does it sign in for me?</summary>
+      <p>No. It opens the real sign-in page in your phone's own browser and waits. It never types or taps anything there, and it never sees your password.</p>
+    </details>
+    <details>
+      <summary>What if someone else has my unlocked phone?</summary>
+      <p>They could answer a request that an agent on your computer started in the last ten minutes. Each request names the site, the agent and the computer, and they would still have to sign in to the site.</p>
+    </details>
+    <details>
+      <summary>Is there a command for the terminal?</summary>
+      <p>Yes. The <code>farloop</code> command comes with the desktop apps, and installs by itself on a server. See <a href="servers/">Farloop on servers</a>.</p>
+    </details>
+    <details>
+      <summary>What is not done yet?</summary>
+      <p>Farloop is new. The Windows and Linux apps are previews, and the iPhone app is not on TestFlight yet. Nobody outside the project has reviewed its security. The whole list is on the page that goes into <a href="how-it-works/#limits">detail</a>.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="./"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Farloop</a>
+  <p>A loop, pulled far.</p>
+  <nav aria-label="More">
+    <a href="how-it-works/">How it works, in detail</a>
+    <a href="servers/">Farloop on servers</a>
+    <a href="https://github.com/farloop/farloop" rel="noopener">GitHub</a>
+  </nav>
+  <p class="fine">This site loads nothing from anyone else: no trackers, no fonts from elsewhere. Set in <a href="fonts/OFL.txt">Archivo</a>.</p>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

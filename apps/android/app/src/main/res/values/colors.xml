@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The design tokens the window needs before Compose draws: the launch screen's
+     background (the middle of the screen gradient) and the mark on it. All tokens are in
+     ui/Theme.kt. -->
+<resources>
+    <color name="window">#EEEDE8</color>
+    <color name="mark_ink">#14161A</color>
+    <color name="mark_go">#00A865</color>
+</resources>

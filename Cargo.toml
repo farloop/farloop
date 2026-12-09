@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/farloop-core", "crates/farloop", "crates/farloop-relay", "crates/farloop-ffi"]
+# The desktop app has its own lock file: its many dependencies stay out of the daemon's.
+exclude = ["apps/desktop"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+[workspace.dependencies]
+farloop-core = { path = "crates/farloop-core" }
+
+[profile.release]
+lto = "thin"
+strip = true

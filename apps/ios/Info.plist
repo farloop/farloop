@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The keys Xcode cannot generate from build settings. The rest of the Info.plist is
+     generated (GENERATE_INFOPLIST_FILE and the INFOPLIST_KEY_ settings in the project). -->
+<plist version="1.0">
+<dict>
+	<!-- farloop://done is where the listener sends the sign-in sheet once it has the
+	     callback, which closes the sheet. The app does nothing when opened by this scheme. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>None</string>
+			<key>CFBundleURLName</key>
+			<string>dev.farloop.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>farloop</string>
+			</array>
+		</dict>
+	</array>
+	<!-- The display typeface: Archivo, a variable font with a width and a weight axis
+	     (SIL Open Font License, Farloop/Fonts/OFL.txt ships beside it). -->
+	<key>UIAppFonts</key>
+	<array>
+		<string>Archivo.ttf</string>
+	</array>
+	<!-- The launch screen: the mark on the middle colour of the background, both from the
+	     asset catalog, so that it follows light and dark like the home screen it gives way to. -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchMark</string>
+	</dict>
+	<!-- A development relay on this same machine is plain ws://127.0.0.1 (the engine
+	     accepts no other unencrypted relay). Every other connection stays TLS-only. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

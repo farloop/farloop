@@ -1,0 +1,30 @@
+{
+  "productName": "farloop-app",
+  "bundle": {
+    "linux": {
+      "deb": {
+        "depends": ["libgtk-3-bin", "xdg-utils"],
+        "section": "utils",
+        "desktopTemplate": "packaging/linux/launcher.desktop",
+        "files": {
+          "/usr/share/applications/farloop.desktop": "gen/linux/farloop.desktop",
+          "/usr/lib/systemd/user/farloop.service": "gen/linux/farloop.service"
+        }
+      },
+      "rpm": {
+        "depends": ["gtk3", "xdg-utils"],
+        "desktopTemplate": "packaging/linux/launcher.desktop",
+        "files": {
+          "/usr/share/applications/farloop.desktop": "gen/linux/farloop.desktop",
+          "/usr/lib/systemd/user/farloop.service": "gen/linux/farloop.service"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/share/farloop/farloop.desktop": "gen/linux/farloop.desktop",
+          "/usr/share/farloop/farloop.service": "gen/linux/farloop.service"
+        }
+      }
+    }
+  }
+}

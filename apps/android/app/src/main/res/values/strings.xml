@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Words are the same in the iOS and Mac apps: "computer", "pairing code", "sign-in
+     request", "Deny", "tunnel", "relay", "in reach", "the loop". In a sentence that goes
+     through pieces() (ui/Components.kt), text between `backticks` is a command, shown in a
+     chip, and text between *asterisks* is a name, shown in semibold. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Farloop</string>
+
+    <!-- Notifications. Neither says anything about a login: no site, no computer. -->
+    <string name="channel_listening">Sign-in under way</string>
+    <string name="channel_requests">Sign-in requests</string>
+    <string name="notification_listening_title">Waiting for the sign-in to finish</string>
+    <string name="notification_listening_text">Farloop is listening for the page\'s last step.</string>
+    <string name="notification_request_title">A CLI on your computer needs you to sign in</string>
+    <string name="notification_request_text">Open Farloop to see the request.</string>
+
+    <!-- Shared -->
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="deny">Deny</string>
+
+    <!-- The loop track: what stands under its two ends. -->
+    <string name="this_phone">This phone</string>
+    <string name="your_computer">Your computer</string>
+    <string name="through_its_tunnel">through its tunnel</string>
+    <string name="in_reach">in reach</string>
+    <string name="connecting">connecting…</string>
+    <string name="out_of_reach">out of reach</string>
+    <string name="answering">answering…</string>
+    <string name="waiting_for_result">waiting for the result</string>
+    <string name="with_you">it is with you</string>
+    <string name="waiting_to_finish">waiting for you to finish</string>
+    <string name="enter_the_code">enter the code</string>
+    <string name="taking_result">taking the result</string>
+    <string name="sent">sent</string>
+    <!-- "9:54 left", on the lower edge while a sign-in is with the phone. -->
+    <string name="time_left">%1$s left</string>
+
+    <!-- The loop track, as a screen reader says it: one element, its state in words. -->
+    <string name="track_pairing_none">The loop is not joined yet: no computer is paired with this phone.</string>
+    <string name="track_pairing">The loop with %1$s is not joined yet.</string>
+    <string name="track_idle">The loop is whole. %1$s and this phone are in reach of each other.</string>
+    <string name="track_connecting">Connecting to %1$s.</string>
+    <string name="track_broken">The loop is broken. %1$s is out of reach.</string>
+    <string name="track_out">The sign-in is with this phone. %1$s is waiting for the result.</string>
+    <string name="track_out_code">The code is with this phone. %1$s is waiting for you to finish.</string>
+    <string name="track_returning">The result is on its way back to %1$s.</string>
+    <string name="track_closed">The loop is closed. The sign-in came back to %1$s.</string>
+    <string name="track_ended">The loop stayed open.</string>
+    <!-- The same for the question about a machine a computer asks to add. -->
+    <string name="track_out_question">The question is with this phone. %1$s is waiting for your answer.</string>
+    <string name="track_returning_answer">Your answer is on its way back to %1$s.</string>
+    <string name="track_closed_answer">The loop is closed. Your answer came back to %1$s.</string>
+    <plurals name="time_left_minutes">
+        <item quantity="one">%1$d minute left.</item>
+        <item quantity="other">%1$d minutes left.</item>
+    </plurals>
+    <string name="time_left_soon">Less than a minute left.</string>
+
+    <!-- Home, nothing paired yet. The hyphen in "sign‑ins" is a non-breaking one. -->
+    <string name="home_title">Finish CLI sign‑ins from your phone.</string>
+    <string name="home_body">When a command-line tool on your computer needs a browser sign-in, Farloop brings it here. You sign in with this phone\'s browser and passkeys, and the tool carries on.</string>
+    <string name="step_1">Install Farloop on your computer.</string>
+    <string name="step_2">Run `farloop pair` there, or choose Pair a phone from its menu bar icon.</string>
+    <string name="step_3">Scan the code it shows.</string>
+    <string name="step_number">Step %1$d</string>
+    <string name="scan_pairing_code">Scan pairing code</string>
+    <string name="paste_instead">Paste a code instead</string>
+
+    <!-- Home, with computers -->
+    <string name="pair_a_computer">Pair a computer</string>
+    <string name="home_quiet">All quiet.</string>
+    <string name="home_quiet_text">Nothing needs you right now.</string>
+    <string name="home_reaching">Reaching out…</string>
+    <string name="home_reaching_text">Connecting to your computers.</string>
+    <string name="home_open_one">One loop is open.</string>
+    <string name="home_open_one_text">%1$s cannot be reached.</string>
+    <plurals name="home_open">
+        <item quantity="one">%1$d loop is open.</item>
+        <item quantity="other">%1$d loops are open.</item>
+    </plurals>
+    <plurals name="home_open_text">
+        <item quantity="one">%1$d computer cannot be reached.</item>
+        <item quantity="other">%1$d computers cannot be reached.</item>
+    </plurals>
+    <string name="computers">Computers</string>
+    <string name="reach_in">In reach</string>
+    <string name="reach_connecting">Connecting…</string>
+    <string name="reach_out">Out of reach</string>
+    <!-- "In reach · through its tunnel", "Out of reach · relay.farloop.dev" -->
+    <string name="row_line">%1$s · %2$s</string>
+    <!-- Under the name of a machine that showed no code of its own: the computer that asked to add it. -->
+    <string name="added_by">Added by %1$s</string>
+    <string name="unreachable_tunnel">Its tunnel\'s address may have changed. On the computer, run `farloop pair` and scan the new code.</string>
+    <string name="unreachable_relay">The relay isn\'t answering. Farloop keeps trying.</string>
+    <string name="scan_new_code">Scan new code</string>
+    <string name="recent">Recent</string>
+    <string name="clear">Clear</string>
+    <string name="clear_recent">Clear recent sign-ins</string>
+    <string name="recent_empty">Sign-ins you finish here are listed here.</string>
+    <!-- "`gh` on build-box · 2 min ago" -->
+    <string name="recent_line">`%1$s` on %2$s · %3$s</string>
+    <string name="just_now">just now</string>
+    <string name="minutes_ago">%1$d min ago</string>
+    <string name="hours_ago">%1$d hr ago</string>
+    <string name="yesterday">yesterday</string>
+    <plurals name="days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <string name="home_footer">Farloop carries the sign-in page here and the result back. It never sees your password or the tokens the tool receives.</string>
+
+    <!-- Scanner -->
+    <string name="scan_title">Scan the code on your computer</string>
+    <string name="scan_hint">Run `farloop pair`, or choose Pair a phone from the menu bar icon.</string>
+    <string name="flashlight_on">Turn the flashlight on</string>
+    <string name="flashlight_off">Turn the flashlight off</string>
+    <string name="not_a_pairing_code">That is not a Farloop pairing code.</string>
+    <string name="camera_refused_title">Farloop can\'t use the camera</string>
+    <string name="camera_refused_text">The camera is only used to read the pairing code on your computer\'s screen. Allow it in Settings, or paste the code instead.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="camera_failed_title">The camera did not start</string>
+    <string name="camera_failed_text">Paste the code instead, or close this and open the scanner again.</string>
+
+    <!-- Pasting a code -->
+    <string name="paste_title">Paste the pairing code</string>
+    <string name="paste_text" tools:ignore="TypographyDashes">`farloop pair --text` prints the code as text. It works once, for two minutes.</string>
+    <string name="paste_field">Pairing code</string>
+    <string name="paste_from_clipboard">Paste from clipboard</string>
+    <string name="pair">Pair</string>
+
+    <!-- Pairing in progress, and how it ends -->
+    <string name="pairing_with">Closing the loop with %1$s…</string>
+    <string name="pairing_keep">Keep the code on the computer\'s screen until this finishes.</string>
+    <string name="pairing_slow">Still waiting. The code lasts two minutes. Check that the computer is online.</string>
+    <string name="not_paired">Not paired.</string>
+    <string name="scan_again">Scan again</string>
+    <string name="paired">Paired.</string>
+    <string name="paired_text">Sign-in requests from *%1$s* will appear here.</string>
+    <string name="paired_tunnel">This computer is reached through a tunnel, so requests arrive while Farloop is open.</string>
+
+    <!-- Sign-in request -->
+    <string name="request_label">Sign-in request</string>
+    <!-- After the command's chip: " on studio-mac wants you to sign in at", then the site in display type. -->
+    <string name="request_lede">`%1$s` on *%2$s* wants you to sign in at</string>
+    <string name="request_check">Check that this is the site you expect. You sign in on its own page, in this phone\'s browser. Farloop only carries the result back.</string>
+    <string name="continue_sign_in">Continue to sign in</string>
+    <string name="note_page_closed">The sign-in page was closed before it finished. You can try again.</string>
+    <string name="note_no_browser">No browser on this phone could open the sign-in page.</string>
+    <string name="note_could_not_listen">Farloop could not start listening for the sign-in. You can try again.</string>
+    <string name="note_not_taken">%1$s did not take the sign-in: %2$s. You can try again.</string>
+
+    <!-- While the browser is up -->
+    <string name="signing_title" tools:ignore="Typos">Finish signing in in the browser.</string>
+    <string name="signing_text">Farloop waits for the page\'s last step and sends it to %1$s.</string>
+    <string name="signing_sent">Sent to %1$s.</string>
+    <string name="signing_sent_text">Waiting for the command to take the sign-in…</string>
+    <string name="stop_waiting">Stop waiting</string>
+
+    <!-- Device code -->
+    <string name="code_lede">`%1$s` on *%2$s* wants you to enter a code at</string>
+    <string name="code_label">Code</string>
+    <string name="code_text">Open the page, enter this code there, and approve. Check that this is the site you expect.</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="open_host">Open %1$s</string>
+
+    <!-- How a request ended -->
+    <string name="result_signed_in">Signed in.</string>
+    <string name="result_not_signed_in">Not signed in.</string>
+    <string name="result_denied">Denied.</string>
+    <string name="result_expired">Expired.</string>
+    <string name="end_accepted">The loop is closed. `%1$s` on %2$s has what it needs.</string>
+    <!-- What every other ending starts with, before its reason. -->
+    <string name="end_open">The loop stayed open.</string>
+    <string name="end_denied">You denied the request from %1$s.</string>
+    <string name="end_expired">The request from %1$s ran out before anyone signed in.</string>
+    <string name="end_listener_gone">The command stopped waiting; it may have finished on the computer.</string>
+    <string name="end_rejected">`%1$s` on %2$s rejected the sign-in.</string>
+    <string name="end_failed">The sign-in did not go through.</string>
+    <string name="end_refused">%1$s did not take what this phone sent.</string>
+    <string name="end_port_taken">Another app on this phone is using port %2$s, which this sign-in needs. The request from %1$s was denied.</string>
+    <string name="end_no_longer_open">This request is no longer open.</string>
+
+    <!-- A machine a paired computer asks to add: one with no screen to show a pairing code
+         on. The same words as in the iPhone app. %1$s is the machine in the title, the
+         computer that asks in the text. -->
+    <string name="machine_title">Add %1$s?</string>
+    <string name="machine_text">*%1$s* asks to add machines under this name. They will send their sign-ins to this phone, like a computer you paired.</string>
+    <string name="machine_caution">Agree only if you are setting them up yourself, right now.</string>
+    <string name="machine_add">Add</string>
+    <string name="machine_dont_add">Don\'t add</string>
+    <!-- In the Add button's place, until the computer has answered. -->
+    <string name="machine_adding">Adding…</string>
+    <!-- How the question ended. A machine that was not added for any other reason gets "Not added." and what the computer said. -->
+    <string name="machine_added">Added.</string>
+    <!-- "sign in" stays on one line: the space in it is a non-breaking one. -->
+    <string name="machine_added_text">%1$s can now ask this phone to sign\u00A0in.</string>
+    <string name="machine_too_late">Too late.</string>
+    <string name="machine_too_late_text">The request ran out. Start again on %1$s.</string>
+    <string name="machine_cancelled">Cancelled.</string>
+    <string name="machine_cancelled_text">It was cancelled on %1$s.</string>
+    <string name="machine_not_added">Not added.</string>
+
+    <!-- Computer detail -->
+    <string name="connection">Connection</string>
+    <string name="connection_tunnel">Through a tunnel to this computer</string>
+    <string name="connection_relay">Through a relay</string>
+    <string name="address">Address</string>
+    <string name="tunnel_note">Requests from this computer arrive while Farloop is open. If the computer restarts, its tunnel gets a new address. Scan a new code from it to reconnect.</string>
+    <string name="scan_a_new_code">Scan a new code</string>
+    <string name="forget_this_computer">Forget this computer</string>
+    <string name="forget_title">Forget %1$s?</string>
+    <string name="forget_text">Its sign-in requests will stop arriving here. Also run `farloop unpair` on the computer.</string>
+    <string name="forget">Forget</string>
+</resources>

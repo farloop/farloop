@@ -1,0 +1,42 @@
+# Publishes the relay to Fly.io when its code changes on main, and at each release. Fly
+# builds the image from this repository's Dockerfile.
+#
+# To set up, once: a repository secret FLY_API_TOKEN, holding a deploy token for the app
+# (`fly tokens create deploy -a farloop-relay`). Without it this says so and publishes
+# nothing. See packaging/relay/README.md, "On Fly.io".
+name: Relay
+
+on:
+  push:
+    branches: [main]
+    # Not Cargo.lock: it changes with every app's dependencies, and each publish restarts
+    # the relay. A release picks up what the lock file changed.
+    paths: ["crates/farloop-relay/**", "crates/farloop-core/**", "packaging/relay/**", "scripts/relay-deploy.sh", ".github/workflows/relay.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, and none cut short: a publish stopped half way could leave the relay down.
+concurrency:
+  group: relay
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Say so when the secret is missing
+        if: env.FLY_API_TOKEN == ''
+        run: echo "::warning::FLY_API_TOKEN is not set, so nothing was published. See packaging/relay/README.md."
+      - uses: superfly/flyctl-actions/setup-flyctl@v1
+        if: env.FLY_API_TOKEN != ''
+      - name: Publish the relay
+        if: env.FLY_API_TOKEN != ''
+        run: scripts/relay-deploy.sh

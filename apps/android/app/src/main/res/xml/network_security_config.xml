@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A relay is reached over TLS. Plain ws:// is allowed to this device's own loopback only,
+     which is how a development relay on the computer is reached (adb reverse). The engine
+     applies the same rule to the relay address in a pairing code. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

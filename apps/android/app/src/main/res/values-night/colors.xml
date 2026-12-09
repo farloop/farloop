@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window">#111318</color>
+    <color name="mark_ink">#F2EFE8</color>
+    <color name="mark_go">#2FD08A</color>
+</resources>

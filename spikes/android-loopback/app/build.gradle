@@ -1,0 +1,27 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace = "dev.farloop.spike.loopback"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "dev.farloop.spike.loopback"
+        minSdk = 29
+        // The newest level on purpose: it opts the spike into Android 17's local-network rules.
+        targetSdk = 37
+        versionCode = 1
+        versionName = "0.1"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation("androidx.browser:browser:1.10.0")
+    implementation("androidx.activity:activity:1.13.0")
+}

@@ -1,0 +1,443 @@
+/* Farloop's window on Windows and Linux. The look is the apps' own (docs/brand,
+   DECISIONS.md 034, 036 and 037), taken from the homepage's style sheet: a sky that
+   runs down to warm paper, ink for words and for the loop's line, one colour for what
+   is live, and a display face that stretches like the loop. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 560 720;
+  font-stretch: 75% 125%;
+  font-display: block;
+}
+
+:root {
+  --sky: #E3EAF1; --mid: #EEEDE8; --ground: #F6F1E7;
+  --ink: #14161A; --ink2: #575C64; --ink3: #9AA0A8; --on-ink: #F6F1E7;
+  --surface: rgba(255, 255, 255, .62); --tonal: rgba(20, 22, 26, .07); --hairline: rgba(20, 22, 26, .1);
+  --sheet: #F1EFEA; --veil: rgba(20, 22, 26, .28);
+  --go: #00A865; --go-soft: rgba(0, 168, 101, .16);
+  --amber: #A86200; --amber-soft: rgba(214, 138, 0, .16);
+  --red: #C2331F; --red-soft: rgba(194, 51, 31, .14);
+  --night: #0D1118; --night-ink: #F2EFE8; --night-ink2: #A7A9AD;
+  --shadow: 0 24px 60px -28px rgba(20, 22, 26, .45);
+  --sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Cantarell, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  /* Motion, as in DECISIONS.md 037. Only the loop overshoots. */
+  --press-in: .12s ease-out;
+  --press-out: .22s ease-out;
+  --swap: .2s ease-in-out;
+  --reveal: .32s cubic-bezier(.2, 0, 0, 1);
+  --leave: .12s ease-out;
+  --enter: .28s cubic-bezier(.2, 0, 0, 1);
+  --draw: .5s ease-in-out;
+  --spring: .45s cubic-bezier(.3, 1.45, .5, 1);
+  --rise: 8px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky: #0B1220; --mid: #111318; --ground: #17130E;
+    --ink: #F2EFE8; --ink2: #A7A9AD; --ink3: #62666C; --on-ink: #14161A;
+    --surface: rgba(255, 255, 255, .065); --tonal: rgba(255, 255, 255, .1); --hairline: rgba(255, 255, 255, .1);
+    --sheet: #14171C; --veil: rgba(0, 0, 0, .5);
+    --go: #2FD08A; --go-soft: rgba(47, 208, 138, .2);
+    --amber: #F0B04A; --amber-soft: rgba(240, 176, 74, .18);
+    --red: #FF7A63; --red-soft: rgba(255, 122, 99, .18);
+    --night: #05070B;
+    --shadow: 0 24px 60px -28px rgba(0, 0, 0, .9);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sky: #0B1220; --mid: #111318; --ground: #17130E;
+  --ink: #F2EFE8; --ink2: #A7A9AD; --ink3: #62666C; --on-ink: #14161A;
+  --surface: rgba(255, 255, 255, .065); --tonal: rgba(255, 255, 255, .1); --hairline: rgba(255, 255, 255, .1);
+  --sheet: #14171C; --veil: rgba(0, 0, 0, .5);
+  --go: #2FD08A; --go-soft: rgba(47, 208, 138, .2);
+  --amber: #F0B04A; --amber-soft: rgba(240, 176, 74, .18);
+  --red: #FF7A63; --red-soft: rgba(255, 122, 99, .18);
+  --night: #05070B;
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, .9);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex; flex-direction: column;
+  background: var(--mid);
+  color: var(--ink);
+  font: 14.5px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none; user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+/* The one background of every screen: sky at the top of the window, paper at the bottom. */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--mid) 48%, var(--ground) 100%);
+}
+[hidden] { display: none !important; }
+.defs { position: absolute; }
+.mark-point { fill: var(--go); }
+.spoken { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font: inherit; color: var(--ink); }
+code { font: .92em var(--mono); background: var(--tonal); padding: .1em .4em; border-radius: 6px; white-space: nowrap; }
+button, input { font: inherit; color: inherit; }
+button { cursor: default; }
+:focus { outline: none; }
+:focus-visible { outline: 2.5px solid var(--go); outline-offset: 2px; }
+
+/* Display type: wide for a few words. */
+.display {
+  font-family: "Archivo", var(--sans);
+  font-weight: 640;
+  font-stretch: 112%;
+  font-size: 27px;
+  letter-spacing: -.022em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.display.big { font-size: 34px; font-stretch: 118%; }
+.display.title { font-size: 21px; }
+.caption { font-size: 12.5px; font-weight: 600; color: var(--ink2); padding-inline: 4px; }
+.caption.inner { margin: 16px 0 6px; padding: 0; }
+.label { font-size: 14.5px; font-weight: 600; }
+.lede { color: var(--ink2); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.fine { color: var(--ink2); font-size: 13px; line-height: 1.45; }
+.problem { color: var(--red); }
+
+/* The top of the window: the mark, and the three tabs. */
+.top {
+  flex: none;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 14px 20px 10px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: 680 17px/1 "Archivo", var(--sans); font-stretch: 112%; letter-spacing: -.02em;
+}
+main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable both-edges; padding: 6px 20px 28px; }
+.column { width: min(520px, 100%); margin-inline: auto; display: flex; flex-direction: column; gap: 18px; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.group + .group { margin-top: 18px; }
+.column > .group + .group { margin-top: 0; }
+
+/* Buttons: ink pills. A veil of the opposite colour comes over one under the pointer,
+   a little more while it is pressed, and it gives by 2 %. */
+.pill {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--on-ink);
+  font: 600 14.5px/1 var(--sans); white-space: nowrap;
+  transition: transform var(--press-out), opacity var(--swap);
+}
+.pill::after { content: ""; position: absolute; inset: 0; background: var(--on-ink); opacity: 0; transition: opacity var(--press-out); }
+.pill:hover::after { opacity: .08; }
+.pill:active::after { opacity: .18; transition: opacity var(--press-in); }
+.pill:active { transform: scale(.98); transition: transform var(--press-in); }
+.pill.tonal { background: var(--tonal); color: var(--ink); }
+.pill.tonal::after { background: var(--ink); }
+.pill.tonal:hover::after { opacity: .05; }
+.pill.tonal:active::after { opacity: .11; }
+.pill.small { min-height: 32px; padding: 0 14px; font-size: 13.5px; }
+.pill:disabled, .pill[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.pill[aria-busy="true"] { opacity: .6; }
+/* An action set as plain words. */
+.link {
+  border: 0; background: none; padding: 8px 10px; border-radius: 8px;
+  font: 600 14px/1 var(--sans); color: var(--ink);
+  transition: opacity var(--press-out);
+}
+.link:hover { opacity: .7; }
+.link:active { opacity: .5; transition: opacity var(--press-in); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.actions.start { justify-content: flex-start; margin-top: 14px; }
+.actions.stacked { flex-direction: column; align-items: center; gap: 2px; }
+.actions.stacked .pill { min-width: 240px; }
+
+/* The control with three choices, and the tabs: one ink pill that slides under the
+   chosen one. */
+.segments {
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px;
+  padding: 3px; border-radius: 999px; background: var(--tonal);
+}
+.segments.wide { display: grid; }
+.segments button {
+  position: relative; z-index: 1;
+  min-height: 32px; padding: 0 16px; border: 0; border-radius: 999px; background: none;
+  font: 500 13.5px/1 var(--sans); color: var(--ink2); white-space: nowrap;
+  transition: color var(--swap);
+}
+.segments button:hover { color: var(--ink); }
+.segments button[aria-selected="true"], .segments button[aria-checked="true"] { color: var(--on-ink); font-weight: 600; }
+.segments .thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: var(--ink);
+  opacity: 0;
+  transition: transform var(--reveal), width var(--reveal), opacity var(--swap);
+}
+.segments .thumb.placed { opacity: 1; }
+.tabs button { min-width: 84px; }
+
+/* Cards: a lighter patch of the background, rounded, with no outline. */
+.card { background: var(--surface); border-radius: 20px; padding: 18px; }
+.card.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.card.row > :first-child { min-width: 0; }
+.card .title { margin-bottom: 2px; overflow-wrap: anywhere; }
+.notice { margin-top: 12px; padding: 11px 14px; border-radius: 14px; background: var(--amber-soft); color: var(--ink); font-size: 13.5px; }
+
+/* A block that comes or goes makes room: what is under it slides. */
+.fold { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows var(--reveal), opacity var(--leave), visibility 0s .32s; }
+.fold > div { min-height: 0; overflow: hidden; }
+.fold.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows var(--reveal), opacity var(--enter) .06s, visibility 0s; }
+.fold > div > * { transform: translateY(var(--rise)); transition: transform var(--reveal); }
+.fold.open > div > * { transform: none; }
+/* Words replaced in place: the old ones go, then the new ones come. */
+.swaps { transition: opacity var(--swap); }
+.swaps.out { opacity: 0; transition: opacity var(--leave); }
+
+/* One stage of a screen replacing another: the old one leaves fast, the new one
+   settles as it rises. */
+.panel, .first, .stage { transition: opacity var(--enter), transform var(--enter); }
+.panel.leaving, .first.leaving, .stage.leaving { opacity: 0; transition: opacity var(--leave); }
+.panel.entering, .first.entering, .stage.entering { opacity: 0; transform: translateY(var(--rise)); transition: none; }
+
+/* Home */
+.loop-card { padding: 22px 20px 16px; }
+.state { text-align: center; padding-inline: 8px; }
+.state .lede { margin-top: 6px; min-height: 1.45em; }
+.state .notice { text-align: left; }
+.state .actions { margin-top: 14px; }
+#home-policy-fold > div { display: flex; flex-direction: column; gap: 18px; }
+#policy-group .fine { padding-inline: 4px; min-height: 2.9em; }
+.recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.recent li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 11px; padding: 7px 4px; transition: opacity var(--reveal); }
+.recent li.entering { opacity: 0; transition: none; }
+.recent .sign { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--tonal); color: var(--ink2); }
+.recent .sign.good { background: var(--go-soft); color: var(--go); }
+.recent .sign.bad { background: var(--red-soft); color: var(--red); }
+.recent b { display: block; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent span.what { display: block; color: var(--ink2); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent time { color: var(--ink2); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#recent-empty { padding-inline: 4px; }
+
+/* Devices */
+.rows { list-style: none; margin: 4px 0 0; padding: 6px 18px; }
+.rows li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; }
+.rows li + li { background: radial-gradient(circle, var(--ink3) 1px, transparent 1.4px) left top / 8px 3px repeat-x; }
+.rows b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.rows .fine { display: block; }
+
+/* Settings */
+.choices { display: flex; flex-direction: column; }
+.choices button {
+  display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+  padding: 8px 6px; border: 0; border-radius: 10px; background: none; font-size: 14.5px;
+  transition: background-color var(--press-out);
+}
+.choices button:hover { background: var(--tonal); }
+.choices button::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink3); transition: box-shadow var(--swap); }
+.choices button[aria-checked="true"]::before { box-shadow: inset 0 0 0 5px var(--ink); }
+.switch {
+  flex: none; width: 46px; height: 28px; padding: 3px; border: 0; border-radius: 999px; background: var(--ink3);
+  transition: background-color var(--swap);
+}
+.switch span { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform var(--reveal); }
+.switch[aria-checked="true"] { background: var(--go); }
+.switch[aria-checked="true"] span { transform: translateX(18px); }
+.foot { display: flex; align-items: center; gap: 6px; padding-inline: 0 4px; }
+.foot .fine { margin-left: auto; }
+
+/* First run: one step at a time, in the middle of the window. */
+.first { min-height: 100%; justify-content: center; text-align: center; gap: 26px; padding-block: 8px 4px; }
+.stages { display: grid; }
+.stages > .stage { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.first .stage .actions { margin-top: 12px; }
+.first .lede { max-width: 30em; }
+.mini-loop { width: 190px; margin-bottom: 10px; }
+/* Five small dots, in the dotted line's own style. */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 9px; }
+.steps li { width: 6px; height: 6px; border-radius: 50%; background: var(--ink3); transition: background-color var(--swap), transform var(--swap); }
+.steps li.now { background: var(--ink); transform: scale(1.25); }
+
+/* The QR code: always dark on a white card, whatever the theme. */
+.code { width: 232px; height: 232px; padding: 14px; border-radius: 26px; background: #fff; }
+.code svg { display: block; width: 100%; height: 100%; }
+.code path { fill: #000; }
+
+/* Pairing, in the dialog and in first run. */
+.pairing { display: grid; width: 100%; }
+.pairing > .stage { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.pairing .loop { width: min(330px, 100%); }
+.pairing .display.huge { font-size: 42px; font-stretch: 118%; }
+.pairing .card { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
+.pairing .card b { font-size: 14.5px; }
+.pairing .notice { margin: 0; text-align: left; }
+.card-form { display: flex; flex-direction: column; gap: 9px; width: 100%; align-items: flex-start; }
+.pairing .notice.plain { background: var(--tonal); }
+.pairing .clock b { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); transition: color var(--swap); }
+.pairing .clock b.low { color: var(--amber); }
+.copyline { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 6px 6px 16px; border-radius: 20px; background: var(--surface); font: 12px var(--mono); text-align: left; -webkit-user-select: text; user-select: text; }
+.copyline span { flex: 1; overflow-wrap: anywhere; }
+.field {
+  width: 100%; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--hairline);
+  background: var(--surface); color: var(--ink); font-size: 14.5px;
+  -webkit-user-select: text; user-select: text; cursor: text;
+  transition: border-color var(--swap);
+}
+.field.mono { font: 13px var(--mono); }
+.field:focus-visible { outline: none; border-color: var(--go); box-shadow: 0 0 0 3px var(--go-soft); }
+.field::placeholder { color: var(--ink3); }
+
+/* A dialog over the window: for pairing, and for adding a remote machine. */
+dialog.sheet {
+  width: min(440px, calc(100% - 40px)); max-height: calc(100% - 40px); padding: 30px 28px 24px;
+  border: 0; border-radius: 28px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow), 0 0 0 1px var(--hairline);
+  background-image: linear-gradient(180deg, var(--sky), var(--mid) 48%, var(--ground));
+  overflow-y: auto;
+  opacity: 0; transform: translateY(var(--rise));
+  transition: opacity var(--leave), transform var(--leave);
+}
+dialog.sheet.shown { opacity: 1; transform: none; transition: opacity var(--enter), transform var(--enter); }
+dialog.sheet::backdrop { background: var(--veil); opacity: 0; transition: opacity var(--leave); }
+dialog.sheet.shown::backdrop { opacity: 1; transition: opacity var(--enter); }
+dialog .close {
+  position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: var(--tonal); color: var(--ink2);
+  transition: color var(--press-out);
+}
+dialog .close:hover { color: var(--ink); }
+dialog .stages > .stage { text-align: center; }
+dialog .stage .actions { margin-top: 10px; }
+dialog .field { text-align: left; }
+dialog .loop { width: 100%; margin-top: 6px; }
+
+/* What to run on the remote machine: a terminal, always night, whatever the theme. */
+.terminal { width: 100%; background: var(--night); color: var(--night-ink); border-radius: 18px; padding: 14px 14px 12px; text-align: left; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.terminal pre { margin: 0; width: 100%; font: 12px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; cursor: text; border-radius: 6px; }
+.terminal .pill { background: rgba(255, 255, 255, .14); color: var(--night-ink); min-width: 84px; }
+.terminal .pill::after { background: #fff; }
+#remote-warning { text-align: left; }
+
+/* The loop between two stations: the computer on the left, the phone on the right. The
+   upper edge is the way out, the lower edge is the way back. loop.js draws it; which
+   parts show in which state is decided here, by the `data-track` on the drawing. */
+.loop { position: relative; }
+.loop svg { display: block; width: 100%; overflow: visible; }
+.t-line { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.t-dots circle { fill: var(--ink3); }
+.t-travel { fill: none; stroke: var(--ink3); stroke-linecap: round; }
+.t-ring { fill: none; stroke: var(--ink); }
+.t-ring.amber { stroke: var(--amber); }
+.t-ring.dashed { stroke: var(--ink3); stroke-linecap: round; }
+.t-lit { fill: var(--go); }
+.t-halo { fill: var(--go-soft); }
+.t-check circle { fill: var(--go); }
+.t-check path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+.t-lit, .t-halo, .t-check { transform-box: fill-box; transform-origin: center; }
+.t-time {
+  position: absolute; left: 50%; transform: translate(-50%, -50%);
+  font: 600 13px/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap;
+  opacity: 0; transition: opacity var(--swap), color var(--swap);
+}
+.t-time.low { color: var(--amber); }
+.t-time i { display: inline-block; font-style: normal; white-space: pre; }
+.t-time i.rolls { animation: roll .2s ease-out; }
+@keyframes roll { from { opacity: 0; transform: translateY(-35%); } to { opacity: 1; transform: none; } }
+.loop-ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.loop-ends .end { display: grid; min-width: 0; text-align: left; }
+.loop-ends .end.far { text-align: right; }
+.loop-ends b { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.loop-ends span { font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.5em; }
+.loop-ends .far span.warm { color: var(--amber); }
+
+/* Each state, by what is drawn. The lines are set by loop.js (how much of an edge is solid). */
+.t-dots, .t-travel, .t-halo, .t-ring.far, .hole.far { opacity: 0; }
+.t-check { transform: scale(0); opacity: 0; }
+[data-track="out"] .t-dots.bottom.timed, [data-track="ended"] .t-dots.bottom.plain { opacity: 1; }
+/* Without a time to show, the way back is dotted from end to end. */
+[data-track="out"].untimed .t-dots.bottom.timed { opacity: 0; }
+[data-track="out"].untimed .t-dots.bottom.plain { opacity: 1; }
+[data-track="out"] .t-halo { opacity: 1; }
+[data-track="out"] ~ .t-time { opacity: 1; }
+[data-track="closed"] .t-ring.near { opacity: 0; }
+[data-track="closed"] .t-check { transform: scale(1); opacity: 1; }
+[data-track="closed"] .t-ring.far.ink, [data-track="ended"] .t-ring.far.ink, [data-track="closed"] .hole.far, [data-track="ended"] .hole.far { opacity: 1; }
+[data-track="broken"] .t-dots.top.past, [data-track="broken"] .t-dots.bottom.past { opacity: 1; }
+[data-track="broken"] .t-ring.far.amber, [data-track="broken"] .hole.far { opacity: 1; }
+[data-track="pairing"] .t-dots.top.whole, [data-track="pairing"] .t-dots.bottom.plain { opacity: 1; }
+[data-track="pairing"] .t-ring.far.dashed, [data-track="pairing"] .hole.far, [data-track="searching"] .t-ring.far.dashed, [data-track="searching"] .hole.far { opacity: 1; }
+[data-track="searching"] .t-travel { opacity: 1; }
+[data-track="closed"] .t-lit, [data-track="ended"] .t-lit, [data-track="broken"] .t-lit, [data-track="pairing"] .t-lit, [data-track="searching"] .t-lit { transform: scale(0); opacity: 0; }
+
+/* The loop moves from state to state: the line draws, the point lights with a small
+   spring, the loop closes. Nothing else in the window overshoots. */
+.t-line { transition: stroke-dasharray var(--draw), stroke-dashoffset var(--draw); }
+.t-dots, .t-travel, .t-ring, .hole { transition: opacity var(--swap); }
+.t-halo { transition: opacity .4s ease-out; }
+.t-lit, .t-check { transition: transform var(--spring), opacity var(--swap); }
+/* A sign-in sets out: the way back draws in to the phone, then the point starts to breathe. */
+[data-track="out"] .t-line.bottom { transition-duration: .45s; }
+[data-track="out"] .t-halo { transition-delay: .25s; }
+[data-track="out"] ~ .t-time { transition-delay: .25s; }
+/* It comes back: the way back draws to the computer, then the check springs in there. */
+[data-track="closed"] .t-line { transition-duration: .6s; }
+[data-track="closed"] .t-check, [data-track="closed"] .t-lit, [data-track="closed"] .t-ring, [data-track="closed"] .hole, [data-track="closed"] .t-dots { transition-delay: .6s; }
+/* Back to rest: the line is made whole, then the point lights. */
+[data-track="idle"] .t-lit { transition-delay: .1s; }
+[data-track="idle"] .t-dots { transition-delay: .3s; }
+[data-track="idle"][data-from="broken"] .t-lit, [data-track="idle"][data-from="broken"] .t-ring.far, [data-track="idle"][data-from="broken"] .hole.far { transition-delay: .38s; }
+/* Joined: the loop closes for the first time, out to the phone and back. */
+[data-track="idle"][data-from="pairing"] .t-line.bottom, [data-track="idle"][data-from="searching"] .t-line.bottom { transition-delay: .45s; }
+[data-track="idle"][data-from="pairing"] .t-lit, [data-track="idle"][data-from="searching"] .t-lit { transition-delay: .5s; }
+[data-track="idle"][data-from="pairing"] .t-ring.far, [data-track="idle"][data-from="pairing"] .hole.far, [data-track="idle"][data-from="pairing"] .t-dots.top,
+[data-track="idle"][data-from="searching"] .t-ring.far, [data-track="idle"][data-from="searching"] .hole.far, [data-track="idle"][data-from="searching"] .t-dots.top { transition-delay: .45s; }
+[data-track="idle"][data-from="pairing"] .t-dots.bottom, [data-track="idle"][data-from="searching"] .t-dots.bottom { transition-delay: .95s; }
+/* The far end is lost: the half that holds stays, the rest gives way to dots. */
+[data-track="broken"] .t-line { transition-duration: .35s; }
+[data-track="broken"] .t-dots { transition-delay: .3s; }
+/* While a sign-in is with the phone its halo breathes, slowly. */
+@keyframes breathe { from { transform: scale(1); opacity: 1; } to { transform: scale(1.25); opacity: .65; } }
+[data-track="out"] .t-halo { animation: breathe 1.2s ease-in-out .7s infinite alternate; }
+/* While one side waits for the other, the dots travel round the loop. */
+@keyframes travel { to { stroke-dashoffset: var(--step); } }
+[data-track="searching"] .t-travel { animation: travel .9s linear infinite; }
+
+/* Nothing moves when a screen opens: it opens on things as they stand. */
+.still, .still *, .still *::before, .still *::after { transition: none !important; }
+.still .rolls { animation: none !important; }
+
+/* Reduce Motion: nothing travels, springs, breathes or rolls. States cross-fade. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .t-line { transition: none; }
+  .t-lit, .t-check, .t-halo, .t-dots, .t-ring, .hole, .t-time { transition: opacity var(--swap) !important; transition-delay: 0s !important; }
+  .pill, .pill:active, .switch span, .segments .thumb { transition: opacity var(--swap); transform: none; }
+  .switch[aria-checked="true"] span { transform: translateX(18px); }
+  .fold, .fold.open { transition: opacity var(--swap), visibility 0s; }
+  .fold > div > * { transform: none; transition: none; }
+  .panel, .stage, dialog.sheet, dialog.sheet.shown { transform: none !important; transition: opacity var(--swap); }
+  .panel.entering, .stage.entering { transform: none; }
+}
+:root[data-motion="reduce"] * { animation: none !important; }
+:root[data-motion="reduce"] .t-line { transition: none; }
+:root[data-motion="reduce"] :is(.t-lit, .t-check, .t-halo, .t-dots, .t-ring, .hole, .t-time) { transition: opacity var(--swap) !important; transition-delay: 0s !important; }
+:root[data-motion="reduce"] :is(.panel, .stage, dialog.sheet) { transform: none !important; transition: opacity var(--swap); }
+:root[data-motion="reduce"] .fold, :root[data-motion="reduce"] .fold.open { transition: opacity var(--swap), visibility 0s; }
+:root[data-motion="reduce"] .fold > div > * { transform: none; transition: none; }
+
+/* A narrow window. */
+@media (max-width: 560px) {
+  .top { grid-template-columns: auto 1fr; gap: 12px; }
+  .top .balance { display: none; }
+  .tabs { justify-self: end; }
+  .tabs button { min-width: 0; padding: 0 12px; }
+}

@@ -1,0 +1,270 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Archivo"; src: url("../fonts/Archivo[wdth,wght].ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #C9C6BE; font-family: -apple-system, system-ui, sans-serif; padding: 36px; -webkit-font-smoothing: antialiased; width: 2180px; }
+h2 { font: 600 15px system-ui; color: #3d3b36; margin: 30px 0 14px 4px; }
+h2:first-child { margin-top: 0; }
+.row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+.tag { font: 600 12.5px system-ui; color: #55524b; margin: 0 0 10px 8px; }
+
+/* Tokens */
+.light { --sky: #E3EAF1; --mid: #EEEDE8; --ground: #F6F1E7; --bg: linear-gradient(180deg, var(--sky) 0%, var(--mid) 46%, var(--ground) 100%);
+  --ink: #14161A; --ink2: #575C64; --ink3: #9AA0A8; --surface: rgba(255,255,255,.62); --tonal: rgba(20,22,26,.07); --hair: rgba(20,22,26,.09);
+  --go: #00A865; --go-soft: rgba(0,168,101,.16); --amber: #A86200; --amber-soft: rgba(214,138,0,.16); --red: #C2331F; --on-ink: #F6F1E7; --knock: #EDECE8; }
+.dark { --sky: #0B1220; --mid: #111318; --ground: #17130E; --bg: linear-gradient(180deg, var(--sky) 0%, var(--mid) 50%, var(--ground) 100%);
+  --ink: #F2EFE8; --ink2: #A7A9AD; --ink3: #62666C; --surface: rgba(255,255,255,.065); --tonal: rgba(255,255,255,.1); --hair: rgba(255,255,255,.09);
+  --go: #2FD08A; --go-soft: rgba(47,208,138,.2); --amber: #F0B04A; --amber-soft: rgba(240,176,74,.18); --red: #FF7A63; --on-ink: #14161A; --knock: #121419; }
+
+.phone { width: 390px; height: 844px; border-radius: 54px; background: var(--bg); color: var(--ink); position: relative; overflow: hidden; box-shadow: 0 0 0 10px #0d0c0a; flex: none;
+  --sans: -apple-system, "SF Pro Text", system-ui, sans-serif; --mono: "SF Mono", ui-monospace, Menlo, monospace; font-family: var(--sans); }
+.sb { height: 54px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 34px 8px; font: 600 16px var(--sans); }
+.pad { padding: 22px 24px 0; }
+.cap { font: 500 13px var(--sans); color: var(--ink2); }
+.wide { font-family: "Archivo"; font-stretch: 125%; font-weight: 640; letter-spacing: -0.02em; line-height: 1.04; }
+.narrow { font-family: "Archivo"; font-stretch: 75%; font-weight: 640; letter-spacing: -0.01em; line-height: 1.06; }
+.lede { font: 400 20px/1.32 var(--sans); letter-spacing: -0.005em; }
+.lede b { font-weight: 650; }
+.body { font: 400 15.5px/1.42 var(--sans); color: var(--ink2); }
+.chip { display: inline-block; font: 500 14.5px var(--mono); background: var(--tonal); color: var(--ink); padding: 4px 9px; border-radius: 9px; vertical-align: 1px; }
+.btn { height: 58px; border-radius: 29px; display: flex; align-items: center; justify-content: center; font: 600 17px var(--sans); }
+.btn.primary { background: var(--ink); color: var(--on-ink); }
+.btn.tonal { background: var(--tonal); color: var(--ink); }
+.btn.quiet { height: 50px; }
+.btn.small { height: 44px; border-radius: 22px; font-size: 15px; padding: 0 20px; display: inline-flex; }
+.bottom { position: absolute; left: 24px; right: 24px; bottom: 30px; display: flex; flex-direction: column; gap: 6px; }
+.home { height: 5px; width: 134px; border-radius: 3px; background: var(--ink); position: absolute; bottom: 8px; left: 128px; }
+.card { background: var(--surface); border-radius: 28px; padding: 6px 20px; }
+.item { display: flex; align-items: center; gap: 14px; padding: 15px 0; }
+.item + .item { border-top: 1px solid var(--hair); }
+.t1 { font: 600 16.5px var(--sans); }
+.t2 { font: 400 13.5px var(--sans); color: var(--ink2); margin-top: 2px; }
+.sechead { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 4px 10px; font: 600 13px var(--sans); color: var(--ink2); }
+.sechead span:last-child { color: var(--ink); }
+.brand { display: flex; align-items: center; gap: 8px; font-family: "Archivo"; font-stretch: 112%; font-weight: 680; font-size: 22px; letter-spacing: -0.02em; }
+.round { width: 44px; height: 44px; border-radius: 22px; background: var(--surface); display: flex; align-items: center; justify-content: center; font: 400 26px var(--sans); }
+svg text { font-family: system-ui, "Helvetica Neue", sans-serif; font-weight: 500; font-size: 12.5px; fill: var(--ink2); }
+svg .name { font-weight: 600; font-size: 13px; fill: var(--ink); }
+svg .time { font-weight: 600; font-size: 12.5px; fill: var(--ink); }
+.note { background: var(--amber-soft); border-radius: 20px; padding: 14px 16px; font: 400 14.5px/1.4 var(--sans); }
+.step { display: flex; gap: 12px; align-items: baseline; font: 400 16px/1.35 var(--sans); padding: 9px 0; }
+.step i { font: 700 13px "Archivo"; font-stretch: 125%; font-style: normal; color: var(--ink2); width: 18px; flex: none; }
+
+/* Mac */
+.mac { border-radius: 20px; background: var(--bg); color: var(--ink); padding: 18px; box-shadow: 0 0 0 1px rgba(0,0,0,.14), 0 22px 44px rgba(0,0,0,.22); flex: none; --sans: -apple-system, system-ui, sans-serif; --mono: "SF Mono", ui-monospace, Menlo, monospace; font-family: var(--sans); }
+.mcard { background: var(--surface); border-radius: 18px; padding: 16px; }
+.seg { display: flex; background: var(--tonal); border-radius: 20px; padding: 3px; font: 500 12.5px var(--sans); }
+.seg div { flex: 1; text-align: center; padding: 7px 0; border-radius: 17px; color: var(--ink2); }
+.seg div.on { background: var(--ink); color: var(--on-ink); font-weight: 600; }
+.icon { width: 132px; height: 132px; border-radius: 30px; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<h2>The mark: a loop pulled far. The lit point at its far end is the phone.</h2>
+<div class="row" style="align-items:center" id="brand"></div>
+
+<h2>Phone</h2>
+<div class="row" id="phones"></div>
+
+<h2>Mac</h2>
+<div class="row" id="mac"></div>
+
+<script>
+// The mark on a 32 x 32 grid, drawn level; rotated -30 degrees where it stands alone.
+function mark(size, ink, dot, knock) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><g transform="rotate(-30 16 16)">
+    <rect x="4" y="9" width="22.5" height="14" rx="7" fill="none" stroke="${ink}" stroke-width="2.8"/>
+    <circle cx="26.5" cy="16" r="5.6" fill="${knock}"/><circle cx="26.5" cy="16" r="4.1" fill="${dot}"/>
+  </g></svg>`;
+}
+
+// The loop between two stations. state: out | closed | idle | broken | pairing
+function track(o) {
+  const w = o.w || 342, r = o.r || 30, sw = o.sw || 3, st = o.station || 9, x0 = st + 3, x1 = w - st - 3, y = r + 12, labels = o.labels !== false;
+  const h = y + r + (labels ? 54 : 14);
+  const top = `M${x0} ${y} A${r} ${r} 0 0 1 ${x0 + r} ${y - r} H${x1 - r} A${r} ${r} 0 0 1 ${x1} ${y}`;
+  const bottom = `M${x1} ${y} A${r} ${r} 0 0 1 ${x1 - r} ${y + r} H${x0 + r} A${r} ${r} 0 0 1 ${x0} ${y}`;
+  const solid = `fill="none" stroke="var(--ink)" stroke-width="${sw}" stroke-linecap="round"`;
+  const dotted = `fill="none" stroke="var(--ink3)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="0.1 ${sw * 3}"`;
+  let s = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+  const ring = (x, color, dash) => `<circle cx="${x}" cy="${y}" r="${st}" fill="var(--knock)" stroke="${color || "var(--ink)"}" stroke-width="${sw}" ${dash ? 'stroke-dasharray="2.5 4"' : ""}/>`;
+  const lit = (x, halo) => (halo ? `<circle cx="${x}" cy="${y}" r="${st * 1.9}" fill="var(--go-soft)"/>` : "") + `<circle cx="${x}" cy="${y}" r="${st + 0.5}" fill="var(--go)"/>`;
+  if (o.state === "out") {
+    s += `<path d="${top}" ${solid}/><path d="${bottom}" ${dotted}/>`;
+    if (o.time) s += `<rect x="${w / 2 - 44}" y="${y + r - 12}" width="88" height="24" rx="12" fill="var(--knock)"/><text x="${w / 2}" y="${y + r + 4.5}" class="time" text-anchor="middle">${o.time}</text>`;
+    s += ring(x0) + lit(x1, true);
+  } else if (o.state === "closed") {
+    s += `<path d="${top}" ${solid}/><path d="${bottom}" ${solid}/>` + ring(x1);
+    s += `<circle cx="${x0 + 4}" cy="${y}" r="${st * 1.9}" fill="var(--go)"/><g transform="translate(${x0 + 4 - 11} ${y - 11})" color="#fff"><svg width="22" height="22"><use href="#check"/></svg></g>`;
+  } else if (o.state === "idle") {
+    s += `<path d="${top}" ${solid}/><path d="${bottom}" ${solid}/>` + ring(x0) + lit(x1, false);
+  } else if (o.state === "broken") {
+    const cut = x0 + (x1 - x0) * 0.55;
+    s += `<path d="M${x0} ${y} A${r} ${r} 0 0 1 ${x0 + r} ${y - r} H${cut}" ${solid}/><path d="M${cut} ${y + r} H${x0 + r} A${r} ${r} 0 0 1 ${x0} ${y}" ${solid}/>`;
+    s += `<path d="M${cut + sw * 3} ${y - r} H${x1 - r} A${r} ${r} 0 0 1 ${x1} ${y} A${r} ${r} 0 0 1 ${x1 - r} ${y + r} H${cut + sw * 3}" ${dotted}/>` + ring(x0) + ring(x1, "var(--amber)");
+  } else if (o.state === "ended") {
+    s += `<path d="${top}" ${solid}/><path d="${bottom}" ${dotted}/>` + ring(x0) + ring(x1);
+  } else if (o.state === "pairing") {
+    s += `<path d="${top}" ${dotted}/><path d="${bottom}" ${dotted}/>` + ring(x0) + ring(x1, "var(--ink3)", true);
+  }
+  if (labels) {
+    s += `<text x="2" y="${y + r + 30}" class="name">${o.left[0]}</text><text x="2" y="${y + r + 47}">${o.left[1] || ""}</text>`;
+    s += `<text x="${w - 2}" y="${y + r + 30}" class="name" text-anchor="end">${o.right[0]}</text><text x="${w - 2}" y="${y + r + 47}" text-anchor="end" ${o.rightColor ? `style="fill:${o.rightColor}"` : ""}>${o.right[1] || ""}</text>`;
+  }
+  return s + "</svg>";
+}
+const mini = state => track({ w: 58, r: 10, sw: 2.3, station: 4, state, labels: false });
+const status = `<div class="sb"><span>9:41</span><span style="letter-spacing:2px;font-size:13px">●●●</span></div>`;
+const phone = (tag, cls, inner) => `<div><div class="tag">${tag}</div><div class="phone ${cls}">${status}${inner}<div class="home"></div></div></div>`;
+const header = `<div style="display:flex;justify-content:space-between;align-items:center"><div class="brand">${mark(30, "var(--ink)", "var(--go)", "var(--sky)")}Farloop</div><div class="round">+</div></div>`;
+const recent = `<div class="sechead"><span>Recent</span><span>Clear</span></div>
+  <div class="card">
+    <div class="item"><div style="width:30px;height:30px;border-radius:15px;background:var(--go-soft);color:var(--go);display:flex;align-items:center;justify-content:center"><svg width="16" height="16"><use href="#check"/></svg></div><div style="flex:1"><div class="t1">claude.ai</div><div class="t2"><span style="font-family:var(--mono)">claude</span> on studio-mac · 2 min ago</div></div></div>
+    <div class="item"><div style="width:30px;height:30px;border-radius:15px;background:var(--go-soft);color:var(--go);display:flex;align-items:center;justify-content:center"><svg width="16" height="16"><use href="#check"/></svg></div><div style="flex:1"><div class="t1">github.com</div><div class="t2"><span style="font-family:var(--mono)">gh</span> on build-box · yesterday</div></div></div>
+  </div>`;
+
+function request(cls, cmd, computer, host, narrow) {
+  return `<div class="pad">
+    <div class="cap">Sign-in request</div>
+    <div class="lede" style="margin-top:14px"><span class="chip">${cmd}</span> on <b>${computer}</b> wants you to sign in at</div>
+    <div class="${narrow ? "narrow" : "wide"}" style="font-size:${narrow ? 37 : 50}px;margin-top:12px">${host}</div>
+    <div style="margin-top:30px">${track({ state: "out", time: "9:54 left", left: [computer, "waiting for the result"], right: ["This phone", "it is with you"] })}</div>
+    <div class="body" style="margin-top:8px">Check that this is the site you expect. You sign in on its own page, in this phone's browser. Farloop only carries the result back.</div>
+  </div>
+  <div class="bottom"><div class="btn primary">Continue to sign in</div><div class="btn quiet">Deny</div></div>`;
+}
+
+const phones = document.getElementById("phones");
+phones.insertAdjacentHTML("beforeend",
+  phone("Nothing paired yet", "light", `<div class="pad">
+    <div class="brand">${mark(30, "var(--ink)", "var(--go)", "var(--sky)")}Farloop</div>
+    <div class="wide" style="font-size:38px;margin-top:38px;font-stretch:112%">Finish CLI sign‑ins from your phone.</div>
+    <div class="body" style="margin-top:14px;font-size:16.5px">When a command-line tool on your computer needs a browser sign-in, Farloop brings it here. You sign in with this phone's browser and passkeys, and the tool carries on.</div>
+    <div style="margin-top:30px">${track({ state: "pairing", left: ["Your computer", ""], right: ["This phone", ""] })}</div>
+    <div style="margin-top:-6px">
+      <div class="step"><i>1</i><span>Install Farloop on your computer.</span></div>
+      <div class="step"><i>2</i><span>Run <span class="chip" style="font-size:14px">farloop pair</span> there, or choose Pair a phone from its menu bar icon.</span></div>
+      <div class="step"><i>3</i><span>Scan the code it shows.</span></div>
+    </div></div>
+    <div class="bottom"><div class="btn primary">Scan pairing code</div><div class="btn quiet">Paste a code instead</div></div>`) +
+
+  phone("Home", "light", `<div class="pad">${header}
+    <div class="wide" style="font-size:44px;margin-top:36px">All quiet.</div>
+    <div class="lede" style="margin-top:10px;color:var(--ink2);font-size:18px">Nothing needs you right now.</div>
+    <div class="sechead"><span>Computers</span><span></span></div>
+    <div class="card">
+      <div class="item">${mini("idle")}<div style="flex:1"><div class="t1">studio-mac</div><div class="t2">In reach · through its tunnel</div></div><div style="color:var(--ink3);font-size:20px">›</div></div>
+      <div class="item">${mini("idle")}<div style="flex:1"><div class="t1">build-box</div><div class="t2">In reach · relay.farloop.dev</div></div><div style="color:var(--ink3);font-size:20px">›</div></div>
+    </div>${recent}</div>`) +
+
+  phone("Sign-in request", "light", request("light", "claude auth login", "studio-mac", "claude.ai")) +
+
+  phone("Signed in", "light", `<div class="pad" style="padding-top:170px">
+    ${track({ state: "closed", labels: false })}
+    <div class="wide" style="font-size:54px;margin-top:26px">Signed in.</div>
+    <div class="lede" style="margin-top:14px;color:var(--ink2)">The loop is closed. <span class="chip">claude</span> on studio-mac has what it needs.</div></div>
+    <div class="bottom"><div class="btn primary">Done</div></div>`) +
+
+  phone("A long host stays on one line", "light", request("light", "az login", "build-box", "login.microsoftonline.com", true)) +
+
+  phone("Device code", "light", `<div class="pad">
+    <div class="cap">Sign-in request</div>
+    <div class="lede" style="margin-top:14px"><span class="chip">gh auth login --web</span> on <b>build-box</b> wants you to enter a code at</div>
+    <div class="wide" style="font-size:50px;margin-top:12px">github.com</div>
+    <div style="background:var(--surface);border-radius:28px;padding:22px 20px 18px;margin-top:24px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font:600 34px var(--mono);letter-spacing:.06em">1A2B-3C4D</div><div class="btn tonal small">Copy</div></div>
+    <div style="margin-top:22px">${track({ state: "out", time: "9:54 left", left: ["build-box", "waiting for you to finish"], right: ["This phone", "enter the code"] })}</div></div>
+    <div class="bottom"><div class="btn primary">Open github.com</div><div class="btn quiet">Deny</div></div>`) +
+
+  phone("Out of reach", "light", `<div class="pad">${header}
+    <div class="wide" style="font-size:44px;margin-top:36px">One loop is open.</div>
+    <div class="lede" style="margin-top:10px;color:var(--ink2);font-size:18px">studio-mac cannot be reached.</div>
+    <div class="sechead"><span>Computers</span><span></span></div>
+    <div class="card">
+      <div class="item" style="flex-wrap:wrap">${mini("broken")}<div style="flex:1"><div class="t1">studio-mac</div><div class="t2" style="color:var(--amber)">Out of reach · through its tunnel</div></div><div style="color:var(--ink3);font-size:20px">›</div>
+        <div class="note" style="margin-bottom:6px">Its tunnel's address may have changed. On the computer, run <span class="chip" style="font-size:13.5px;background:rgba(0,0,0,.07)">farloop pair</span> and scan the new code.<div style="margin-top:12px"><div class="btn primary small">Scan new code</div></div></div></div>
+      <div class="item">${mini("idle")}<div style="flex:1"><div class="t1">build-box</div><div class="t2">In reach · relay.farloop.dev</div></div><div style="color:var(--ink3);font-size:20px">›</div></div>
+    </div></div>`) +
+
+
+  phone("Pairing", "light", `<div class="pad" style="padding-top:150px">
+    ${track({ state: "pairing", left: ["studio-mac", "answering…"], right: ["This phone", ""] })}
+    <div class="wide" style="font-size:40px;margin-top:22px;font-stretch:112%">Closing the loop with studio‑mac…</div>
+    <div class="body" style="margin-top:14px;font-size:16.5px">Keep the code on the computer's screen until this finishes.</div></div>
+    <div class="bottom"><div class="btn quiet">Cancel</div></div>`) +
+
+  phone("Paired", "light", `<div class="pad" style="padding-top:150px">
+    ${track({ state: "idle", left: ["studio-mac", "through its tunnel"], right: ["This phone", "in reach"] })}
+    <div class="wide" style="font-size:54px;margin-top:22px">Paired.</div>
+    <div class="lede" style="margin-top:14px;color:var(--ink2)">Sign-in requests from <b style="color:var(--ink)">studio-mac</b> will appear here.</div>
+    <div class="body" style="margin-top:12px">This computer is reached through a tunnel, so requests arrive while Farloop is open.</div></div>
+    <div class="bottom"><div class="btn primary">Done</div></div>`) +
+
+  phone("Computer", "light", `<div class="pad">
+    <div class="round" style="font-size:22px">‹</div>
+    <div class="wide" style="font-size:40px;margin-top:26px;font-stretch:100%">studio-mac</div>
+    <div style="margin-top:26px">${track({ state: "idle", left: ["studio-mac", "through its tunnel"], right: ["This phone", "in reach"] })}</div>
+    <div class="card" style="margin-top:14px">
+      <div class="item" style="display:block"><div class="t2" style="margin:0">Connection</div><div class="t1" style="margin-top:3px;font-weight:500">Through a tunnel to this computer</div></div>
+      <div class="item" style="display:block"><div class="t2" style="margin:0">Address</div><div style="font:500 15px var(--mono);margin-top:4px">located-manager-cord.trycloudflare.com</div></div>
+    </div>
+    <div class="body" style="margin:16px 4px 14px">Requests from this computer arrive while Farloop is open. If the computer restarts, its tunnel gets a new address. Scan a new code from it to reconnect.</div>
+    <div class="btn tonal">Scan a new code</div>
+    <div class="btn quiet" style="color:var(--red);margin-top:6px">Forget this computer</div></div>`) +
+
+  phone("Not signed in", "light", `<div class="pad" style="padding-top:170px">
+    ${track({ state: "ended", labels: false })}
+    <div class="wide" style="font-size:46px;margin-top:26px">Not signed in.</div>
+    <div class="lede" style="margin-top:14px;color:var(--ink2)">The loop stayed open. The command stopped waiting; it may have finished on the computer.</div></div>
+    <div class="bottom"><div class="btn primary">Done</div></div>`) +
+
+  phone("Dark", "dark", request("dark", "gh auth login --web", "build-box", "github.com")) +
+
+  phone("Dark, home", "dark", `<div class="pad">${header}
+    <div class="wide" style="font-size:44px;margin-top:36px">All quiet.</div>
+    <div class="lede" style="margin-top:10px;color:var(--ink2);font-size:18px">Nothing needs you right now.</div>
+    <div class="sechead"><span>Computers</span><span></span></div>
+    <div class="card">
+      <div class="item">${mini("idle")}<div style="flex:1"><div class="t1">studio-mac</div><div class="t2">In reach · through its tunnel</div></div><div style="color:var(--ink3);font-size:20px">›</div></div>
+      <div class="item">${mini("broken")}<div style="flex:1"><div class="t1">build-box</div><div class="t2" style="color:var(--amber)">Out of reach · relay.farloop.dev</div></div><div style="color:var(--ink3);font-size:20px">›</div></div>
+    </div>${recent}</div>`)
+);
+
+document.getElementById("brand").insertAdjacentHTML("beforeend",
+  `<div class="icon" style="background:linear-gradient(180deg,#0B1220,#17130E)">${mark(96, "#F2EFE8", "#2FD08A", "#101319")}</div>
+   <div class="icon" style="background:linear-gradient(180deg,#E3EAF1,#F6F1E7)">${mark(96, "#14161A", "#00A865", "#ECECE9")}</div>
+   <div style="display:flex;gap:16px;align-items:center">${mark(44, "#14161A", "#00A865", "#C9C6BE")}${mark(28, "#14161A", "#00A865", "#C9C6BE")}${mark(20, "#14161A", "#14161A", "#C9C6BE")}</div>
+   <div class="brand" style="font-size:46px;color:#14161A;gap:12px">${mark(56, "#14161A", "#00A865", "#C9C6BE")}Farloop</div>
+   <div style="font:640 34px Archivo;font-stretch:125%;letter-spacing:-0.02em;color:#14161A">Wide when it is short.<div style="font-stretch:75%;font-size:30px;margin-top:4px">Narrow.when.the.address.is.long.example.com</div></div>`);
+
+const macpanel = (tag, cls, headline, state, right, extra) => `<div><div class="tag">${tag}</div><div class="mac ${cls}" style="width:348px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="brand" style="font-size:18px">${mark(24, "var(--ink)", "var(--go)", "var(--sky)")}Farloop</div><div class="cap">${headline}</div></div>
+  <div class="mcard" style="margin-top:14px;padding-bottom:10px">${track({ w: 284, r: 20, sw: 2.6, station: 7, state, time: state === "out" ? "9:12 left" : null, left: ["This Mac", ""], right, rightColor: state === "broken" ? "var(--amber)" : null })}${extra || ""}</div>
+  <div class="cap" style="margin:16px 2px 8px">Send sign-ins to the phone</div>
+  <div class="seg"><div class="on">When I'm away</div><div>Always</div><div>Never</div></div>
+  <div class="cap" style="margin:16px 2px 4px">Recent</div>
+  <div class="item" style="padding:8px 2px"><div style="width:24px;height:24px;border-radius:12px;background:var(--go-soft);color:var(--go);display:flex;align-items:center;justify-content:center"><svg width="13" height="13"><use href="#check"/></svg></div><div style="flex:1"><div class="t1" style="font-size:13.5px">claude.ai</div><div class="t2" style="font-size:12px">Signed in · claude auth login</div></div><div class="cap" style="font-size:12px">2m ago</div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><div class="cap" style="font-size:11.5px">Farloop 0.1.0</div><div style="width:28px;height:24px;border-radius:12px;background:var(--tonal);text-align:center;font-size:13px;line-height:23px;color:var(--ink2)">⚙</div></div>
+</div></div>`;
+
+document.getElementById("mac").insertAdjacentHTML("beforeend",
+  macpanel("Watching", "light", "Watching for sign-ins", "idle", ["Sam's iPhone", "in reach, through a tunnel"]) +
+  macpanel("A sign-in is out", "light", "Waiting for your phone", "out", ["Sam's iPhone", "claude.ai is with it"]) +
+  macpanel("Out of reach", "dark", "Phone out of reach", "broken", ["Sam's iPhone", "tunnel address changed"], `<div class="note" style="margin-top:10px;font-size:12.5px;border-radius:14px;padding:11px 12px">The tunnel got a new address when this Mac restarted. <b>Show a new code…</b></div>`) +
+  `<div><div class="tag">Pairing window</div><div class="mac light" style="width:400px;padding:26px 30px 28px">
+    <div class="brand" style="font-size:16px;justify-content:center">${mark(22, "var(--ink)", "var(--go)", "var(--sky)")}Pair a phone</div>
+    <div class="wide" style="font-size:30px;text-align:center;margin-top:20px;font-stretch:112%">Close the first loop.</div>
+    <div style="width:232px;height:232px;margin:20px auto 0;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;font:500 12px var(--mono);color:#999">QR code</div>
+    <div style="margin-top:22px">${track({ w: 340, r: 20, sw: 2.6, station: 7, state: "pairing", left: ["This Mac", "gore-dip-metallic.trycloudflare.com"], right: ["Your phone", "scan with Farloop"] })}</div>
+    <div class="cap" style="text-align:center;margin-top:6px">This code works for <b style="color:var(--ink)">1:58</b></div>
+  </div></div>`);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+// How farloop.dev is served: the `site` folder as it is, from Cloudflare, with no code in
+// front of it. Publish with scripts/site-deploy.sh. See docs/development.md, "Hosting it".
+{
+  "name": "farloop-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../../site",
+    // A path that is no file gets site/404.html, with the status 404.
+    "not_found_handling": "404-page"
+  },
+  // The domain's DNS is at Cloudflare, so this line is all it takes: the record and the
+  // certificate are made when this is published.
+  "routes": [{ "pattern": "farloop.dev", "custom_domain": true }],
+  // Only at its own name: no second copy at a workers.dev address.
+  "workers_dev": false,
+  "preview_urls": false
+}

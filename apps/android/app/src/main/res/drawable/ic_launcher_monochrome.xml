@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The adaptive icon's monochrome layer, for themed icons: the mark in one colour, at the
+     size of the foreground. The system gives it its colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.4766"
+        android:scaleY="1.4766"
+        android:translateX="30.375"
+        android:translateY="30.375">
+        <!-- The mark of docs/brand/mark.svg, drawn level on its 32 by 32 grid and turned 30
+             degrees: a loop pulled far, open around the lit point at its far end. -->
+        <group
+            android:pivotX="16"
+            android:pivotY="16"
+            android:rotation="-30">
+            <group>
+                <!-- Everything but a circle of 5.6 around the point: the loop stops short of it. -->
+                <clip-path android:pathData="M-20,-20H52V52H-20ZM32.1,16A5.6,5.6 0,1 0,20.9 16A5.6,5.6 0,1 0,32.1 16Z" />
+                <path
+                    android:pathData="M11,9H19.5A7,7 0,0 1,19.5 23H11A7,7 0,0 1,11 9Z"
+                    android:strokeColor="#FFFFFF"
+                    android:strokeWidth="2.8" />
+            </group>
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M30.6,16A4.1,4.1 0,1 1,22.4 16A4.1,4.1 0,1 1,30.6 16Z" />
+        </group>
+    </group>
+</vector>

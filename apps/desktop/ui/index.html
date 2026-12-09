@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Farloop</title>
+<link rel="stylesheet" href="app.css">
+<script src="loop.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32" fill="none">
+    <mask id="mark-gap"><rect width="32" height="32" fill="#fff"/><circle cx="26.5" cy="16" r="5.6" fill="#000"/></mask>
+    <g transform="rotate(-30 16 16)">
+      <rect x="4" y="9" width="22.5" height="14" rx="7" stroke="currentColor" stroke-width="2.8" mask="url(#mark-gap)"/>
+      <circle class="mark-point" cx="26.5" cy="16" r="4.1"/>
+    </g>
+  </symbol>
+  <symbol id="sign-check" viewBox="0 0 24 24" fill="none"><path d="M7 12.5l3.5 3.5L17.5 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sign-minus" viewBox="0 0 24 24" fill="none"><path d="M7.5 12h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="sign-cross" viewBox="0 0 24 24" fill="none"><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg><span>Farloop</span></div>
+  <div class="segments tabs" id="tabs" role="tablist" aria-label="Farloop">
+    <span class="thumb" aria-hidden="true"></span>
+    <button type="button" role="tab" id="tab-home" data-tab="home" aria-controls="panel-home" aria-selected="true">Home</button>
+    <button type="button" role="tab" id="tab-devices" data-tab="devices" aria-controls="panel-devices" aria-selected="false" tabindex="-1">Devices</button>
+    <button type="button" role="tab" id="tab-settings" data-tab="settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+  </div>
+  <div class="brand balance" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <!-- Home -->
+  <section class="panel column" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="-1">
+    <div class="card loop-card">
+      <div class="loop" id="home-loop"></div>
+    </div>
+    <div class="state">
+      <h1 class="display" id="home-headline">Starting</h1>
+      <p class="lede" id="home-line"></p>
+      <div class="fold" id="home-notice-fold"><div><p class="notice" id="home-notice"></p></div></div>
+      <div class="fold" id="home-action-fold"><div><div class="actions"><button type="button" class="pill" id="home-action"></button></div></div></div>
+    </div>
+    <div class="fold" id="home-policy-fold"><div>
+      <div class="group" id="policy-group">
+        <h2 class="caption" id="policy-caption">Sign in on the phone</h2>
+        <div class="segments wide" id="policy" role="radiogroup" aria-labelledby="policy-caption">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" role="radio" data-policy="auto" aria-checked="false">When I'm away</button>
+          <button type="button" role="radio" data-policy="phone" aria-checked="false" tabindex="-1">Always</button>
+          <button type="button" role="radio" data-policy="local" aria-checked="false" tabindex="-1">Never</button>
+        </div>
+        <p class="fine" id="policy-detail"></p>
+      </div>
+      <div class="group">
+        <h2 class="caption">Recent</h2>
+        <ul class="recent" id="recent"></ul>
+        <p class="fine" id="recent-empty">Nothing yet.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Devices -->
+  <section class="panel column" id="panel-devices" role="tabpanel" aria-labelledby="tab-devices" tabindex="-1" hidden>
+    <div class="group">
+      <h2 class="caption">Phone</h2>
+      <div class="card">
+        <p class="title display" id="phone-name">No phone yet</p>
+        <p class="fine" id="phone-route"></p>
+        <div class="actions start">
+          <button type="button" class="pill" id="phone-pair">Pair a phone…</button>
+          <button type="button" class="pill tonal" id="phone-forget" hidden>Forget this phone</button>
+        </div>
+        <p class="fine problem" id="phone-problem" role="alert" hidden></p>
+      </div>
+    </div>
+    <div class="group">
+      <h2 class="caption">Remote machines</h2>
+      <p class="fine">Servers, cloud machines and the boxes your agents run in. They send their sign-ins to your phone.</p>
+      <ul class="rows card" id="remotes" hidden></ul>
+      <p class="fine" id="remotes-hint" hidden>To stop machines for good, forget their name in the phone app.</p>
+      <p class="fine problem" id="remotes-problem" role="alert" hidden></p>
+      <div class="actions start">
+        <button type="button" class="pill tonal" id="remote-add">Add remote machines…</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section class="panel column" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="-1" hidden>
+    <div class="group">
+      <h2 class="caption">Catch sign-ins</h2>
+      <div class="card">
+        <p id="browser-line"></p>
+        <div class="actions start"><button type="button" class="pill" id="browser-action"></button></div>
+        <p class="fine problem" id="browser-problem" role="alert" hidden></p>
+        <div id="browser-choice" hidden>
+          <h3 class="caption inner" id="browser-caption">Open ordinary links in</h3>
+          <div class="choices" id="browsers" role="radiogroup" aria-labelledby="browser-caption"></div>
+        </div>
+      </div>
+    </div>
+    <div class="group">
+      <div class="card row">
+        <div>
+          <h2 class="label" id="login-label">Open at login</h2>
+          <p class="fine">Farloop only sees a sign-in while it runs.</p>
+        </div>
+        <button type="button" class="switch" id="login-switch" role="switch" aria-checked="false" aria-labelledby="login-label"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="group">
+      <h2 class="caption">Command line</h2>
+      <div class="card">
+        <p>The <code>farloop</code> command comes with this app.</p>
+        <p class="fine" id="command-line"></p>
+        <div class="actions start" id="command-actions" hidden><button type="button" class="pill tonal" id="command-action"></button></div>
+      </div>
+    </div>
+    <div class="group">
+      <h2 class="caption">How the phone connects</h2>
+      <div class="card row">
+        <p id="connection-line"></p>
+        <button type="button" class="pill tonal small" id="connection-change">Change…</button>
+      </div>
+    </div>
+    <div class="foot">
+      <button type="button" class="link" id="show-log">Show the log</button>
+      <button type="button" class="link" id="quit" hidden>Quit Farloop</button>
+      <span class="fine" id="version">Farloop</span>
+    </div>
+    <p class="fine problem" id="settings-problem" role="alert" hidden></p>
+  </section>
+
+  <!-- First run -->
+  <section class="first column" id="first-run" aria-label="Getting started" hidden>
+    <div class="stages" id="first-stages">
+      <article class="stage" data-step="1" hidden>
+        <div class="loop mini-loop" id="first-loop"></div>
+        <h1 class="display big">Finish CLI logins from your phone.</h1>
+        <p class="lede">When a tool on this computer needs you to sign in and you are away, Farloop sends the sign-in to your phone.</p>
+        <div class="actions"><button type="button" class="pill" data-next>Get started</button></div>
+      </article>
+      <article class="stage" data-step="2" hidden>
+        <h1 class="display">Get Farloop on your phone.</h1>
+        <div class="code" id="download-code" role="img" aria-label="A QR code for farloop.dev, where the phone app is offered"></div>
+        <p class="lede">farloop.dev on your phone</p>
+        <div class="actions"><button type="button" class="pill" data-next>I have it</button></div>
+      </article>
+      <article class="stage" data-step="3" hidden>
+        <div class="pairing" id="first-pairing"></div>
+      </article>
+      <article class="stage" data-step="4" hidden>
+        <h1 class="display">Let Farloop catch sign-ins.</h1>
+        <p class="lede" id="first-browser-line"></p>
+        <p class="fine problem" id="first-browser-problem" role="alert" hidden></p>
+        <div class="actions stacked">
+          <button type="button" class="pill" id="first-browser-action">Make Farloop the default browser…</button>
+          <button type="button" class="link" id="first-browser-skip">Not now</button>
+        </div>
+      </article>
+      <article class="stage" data-step="5" hidden>
+        <div class="loop mini-loop" id="last-loop"></div>
+        <h1 class="display big">You're set.</h1>
+        <p class="lede">The next time a tool asks you to sign in while you are away, your phone will ask you.</p>
+        <div class="actions"><button type="button" class="pill" data-next>Done</button></div>
+      </article>
+    </div>
+    <ol class="steps" id="first-dots" aria-label="Step 1 of 5"><li></li><li></li><li></li><li></li><li></li></ol>
+  </section>
+</main>
+
+<!-- Pairing, in a dialog of its own -->
+<dialog class="sheet" id="pair-dialog" aria-label="Pair a phone">
+  <button type="button" class="close" data-close aria-label="Close"><svg width="18" height="18" aria-hidden="true"><use href="#sign-cross"/></svg></button>
+  <div class="pairing" id="dialog-pairing"></div>
+</dialog>
+
+<!-- Adding a remote machine -->
+<dialog class="sheet" id="remote-dialog" aria-labelledby="remote-title">
+  <div class="stages" id="remote-stages">
+    <form class="stage" data-stage="name" method="dialog" hidden>
+      <h1 class="display" id="remote-title">Add remote machines.</h1>
+      <p class="lede"><label for="remote-name">Give them a name you will recognise on your phone. One key sets up as many machines as you like.</label></p>
+      <input class="field" id="remote-name" name="name" type="text" placeholder="agent-boxes" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <div class="actions stacked">
+        <button type="submit" class="pill" id="remote-continue">Continue</button>
+        <button type="button" class="link" data-cancel>Cancel</button>
+      </div>
+    </form>
+    <div class="stage" data-stage="asking" hidden>
+      <h1 class="display" id="remote-asking-title">Approve on your phone.</h1>
+      <p class="lede">Open Farloop on your phone and tap Add.</p>
+      <div class="loop" id="remote-loop"></div>
+      <div class="actions stacked"><button type="button" class="link" data-cancel>Cancel</button></div>
+    </div>
+    <div class="stage" data-stage="key" hidden>
+      <h1 class="display" id="remote-key-title">Run this on each machine.</h1>
+      <div class="terminal">
+        <pre id="remote-lines" tabindex="0" aria-label="The two lines to run"></pre>
+        <button type="button" class="pill small" id="remote-copy">Copy</button>
+      </div>
+      <p class="fine" id="remote-warning"></p>
+      <p class="fine problem" id="remote-copy-problem" role="alert" hidden></p>
+      <div class="actions stacked"><button type="button" class="pill" id="remote-done">Done</button></div>
+    </div>
+    <div class="stage" data-stage="failed" hidden>
+      <h1 class="display">That did not work.</h1>
+      <p class="lede" id="remote-problem" role="alert"></p>
+      <div class="actions stacked">
+        <button type="button" class="pill" id="remote-again">Try again</button>
+        <button type="button" class="link" data-cancel>Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<p class="spoken" id="spoken" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Headers for every file of the site, read by the host (Cloudflare) and not served itself.
+#
+# `no-transform` matters: the page says it loads nothing from anyone else. Cloudflare adds
+# its analytics script to pages it serves unless told that a page must not be changed.
+/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Readable in a browser before anyone pipes it into a shell.
+/install.sh
+  Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,10 @@
+// www.farloop.dev only sends people to farloop.dev. It is apart from the site so that the
+// site itself stays files with no code in front of them.
+{
+  "name": "farloop-www",
+  "main": "www.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.farloop.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

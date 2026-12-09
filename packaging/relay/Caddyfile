@@ -1,0 +1,5 @@
+# Devices reach the relay at wss://<RELAY_DOMAIN>/v1. Caddy ends TLS here and passes plain
+# WebSocket on to the relay, which is not reachable from outside by itself.
+{$RELAY_DOMAIN} {
+	reverse_proxy relay:8787
+}
