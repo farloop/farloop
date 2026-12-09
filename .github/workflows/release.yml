@@ -160,23 +160,26 @@ jobs:
           security list-keychains -d user -s "$keychain"
           xcrun notarytool store-credentials "$FARLOOP_NOTARY_PROFILE" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --keychain "$keychain"
           apps/macos/release.sh
+      # An unsigned app is not offered: macOS refuses to open one that was downloaded.
+      # It is built all the same, for the command inside it and to see that it builds.
       - name: Unsigned, when there is no certificate
         if: env.HAS_CERTIFICATE != 'true'
+        run: FARLOOP_ARCHS="arm64 x86_64" apps/macos/build.sh
+      # Everything for the release goes into one folder, so that the files arrive side
+      # by side: the command alone (what install.sh downloads), and the disk image when
+      # the app was signed.
+      - name: The files for the release
         run: |
-          FARLOOP_ARCHS="arm64 x86_64" apps/macos/build.sh
-          ditto -c -k --keepParent apps/macos/build/Farloop.app apps/macos/build/Farloop-unsigned.zip
-      - name: The command alone, for Macs with no desktop (what install.sh downloads)
-        run: |
-          mkdir -p dist/macos
+          mkdir -p dist/macos out
           cp apps/macos/build/Farloop.app/Contents/Helpers/farloop dist/macos/
-          COPYFILE_DISABLE=1 tar --no-xattrs -C dist -czf "farloop-${{ github.ref_name }}-macos.tar.gz" macos
+          COPYFILE_DISABLE=1 tar --no-xattrs -C dist -czf "out/farloop-${{ github.ref_name }}-macos.tar.gz" macos
+          for image in apps/macos/build/Farloop-*.dmg; do
+            if [ -f "$image" ]; then cp "$image" out/; fi
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: mac
-          path: |
-            apps/macos/build/Farloop-*.dmg
-            apps/macos/build/Farloop-unsigned.zip
-            farloop-*-macos.tar.gz
+          path: out/*
 
   android:
     name: Android app
@@ -235,11 +238,14 @@ jobs:
         with:
           merge-multiple: true
           path: files
-      # An unsigned Mac app is not offered: macOS refuses to open one that was downloaded.
-      - name: Leave out what is not for people
-        run: rm -f files/Farloop-unsigned.zip
       - name: Checksums
-        run: cd files && sha256sum * > SHA256SUMS
+        run: |
+          cd files
+          # Each job sends its files with no folders around them. A folder here would
+          # mean a file is not where the release looks for it.
+          if [ -n "$(find . -mindepth 1 -type d)" ]; then echo "::error::a folder among the release's files:"; find . -mindepth 1; exit 1; fi
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
       - name: The release's text
         run: |
           notes="docs/releases/${{ github.ref_name }}.md"
