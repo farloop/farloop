@@ -192,16 +192,29 @@ mod tests {
         assert!(!session_presence("").has_desktop_session);
     }
 
+    /// Asks again for a moment when the answer is "nobody". Another test may be starting
+    /// a program just then: until that program replaces the copy of this one it starts
+    /// as, the copy holds this socket too, and two processes on one port read as none.
+    fn listener_soon(port: u16) -> Option<Listener> {
+        for _ in 0..100 {
+            if let Some(found) = listener_on(port) {
+                return Some(found);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(2));
+        }
+        None
+    }
+
     #[test]
     fn finds_this_process_listening_on_loopback() {
         let socket = TcpListener::bind("127.0.0.1:0").unwrap();
         let port = socket.local_addr().unwrap().port();
-        let listener = listener_on(port).expect("this process listens on the port");
+        let listener = listener_soon(port).expect("this process listens on the port");
         assert_eq!(listener.identity.pid, std::process::id());
         assert!(listener.identity.started_at > 0);
         assert!(listener.on_ipv4 && !listener.on_ipv6);
         assert!(!listener.command.is_empty());
-        assert_eq!(listener_on(port).unwrap().identity, listener.identity);
+        assert_eq!(listener_soon(port).unwrap().identity, listener.identity);
 
         drop(socket);
         assert_eq!(listener_on(port), None);

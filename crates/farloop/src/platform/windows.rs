@@ -12,7 +12,8 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use windows_sys::Win32::Foundation::{
-    ERROR_BUFFER_OVERFLOW, ERROR_INVALID_PARAMETER, FILETIME, GetLastError, HANDLE, INVALID_HANDLE_VALUE, NO_ERROR, WAIT_OBJECT_0,
+    ERROR_BUFFER_OVERFLOW, ERROR_INVALID_PARAMETER, FILETIME, GetLastError, HANDLE, HANDLE_FLAG_INHERIT, INVALID_HANDLE_VALUE, NO_ERROR,
+    SetHandleInformation, WAIT_OBJECT_0,
 };
 use windows_sys::Win32::NetworkManagement::IpHelper::{
     GAA_FLAG_SKIP_ANYCAST, GAA_FLAG_SKIP_FRIENDLY_NAME, GAA_FLAG_SKIP_MULTICAST, GAA_FLAG_SKIP_UNICAST, GetAdaptersAddresses, IP_ADAPTER_ADDRESSES_LH,
@@ -22,7 +23,7 @@ use windows_sys::Win32::Networking::WinSock::AF_UNSPEC;
 use windows_sys::Win32::System::Console::{
     BACKGROUND_BLUE, BACKGROUND_GREEN, BACKGROUND_INTENSITY, BACKGROUND_RED, CONSOLE_SCREEN_BUFFER_INFO, CTRL_BREAK_EVENT, CTRL_C_EVENT,
     ENABLE_VIRTUAL_TERMINAL_PROCESSING, FOREGROUND_BLUE, FOREGROUND_GREEN, FOREGROUND_RED, GetConsoleMode, GetConsoleScreenBufferInfo, GetStdHandle,
-    STD_OUTPUT_HANDLE, SetConsoleCtrlHandler, SetConsoleMode, SetConsoleTextAttribute,
+    STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE, SetConsoleCtrlHandler, SetConsoleMode, SetConsoleTextAttribute,
 };
 use windows_sys::Win32::System::Diagnostics::ToolHelp::{
     CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
@@ -54,6 +55,7 @@ pub const NO_WINDOW: u32 = CREATE_NO_WINDOW;
 /// Some programs run everything they start inside a job that ends when they do. The
 /// daemon asks to be left out of such a job, and is started inside it when that is refused.
 pub fn start_detached(program: &Path, arguments: &[&str]) -> io::Result<()> {
+    keep_standard_handles();
     let command = |flags: u32| {
         let mut command = Command::new(program);
         command.args(arguments).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).creation_flags(flags);
@@ -67,6 +69,26 @@ pub fn start_detached(program: &Path, arguments: &[&str]) -> io::Result<()> {
         command.spawn().map(|_| ())
     };
     command(CREATE_NO_WINDOW | CREATE_BREAKAWAY_FROM_JOB).or_else(|_| command(CREATE_NO_WINDOW))
+}
+
+/// Marks what this program reads from and writes to as not to be handed on.
+///
+/// Windows gives a new program every handle of the one that starts it that is marked for
+/// handing on, and the handles a program was itself started with are marked. A daemon
+/// started by a command whose output someone reads would hold that output open, and the
+/// reader would wait for the daemon to end. A program started later with this one's own
+/// input and output still gets them: each is given a copy made for it.
+fn keep_standard_handles() {
+    for which in [STD_INPUT_HANDLE, STD_OUTPUT_HANDLE, STD_ERROR_HANDLE] {
+        // SAFETY: asking for a standard handle has no conditions, and the mark is changed
+        // only on a handle that is there.
+        unsafe {
+            let handle = GetStdHandle(which);
+            if !handle.is_null() && handle != INVALID_HANDLE_VALUE {
+                SetHandleInformation(handle, HANDLE_FLAG_INHERIT, 0);
+            }
+        }
+    }
 }
 
 /// Starts `farloop daemon` so that it outlives the command and the terminal.

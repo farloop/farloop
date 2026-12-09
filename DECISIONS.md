@@ -1494,10 +1494,11 @@ The first push ran every workflow. All jobs passed but the tests on Windows, the
 run on a real Windows: two tests were wrong about the product. One still expected the
 data folder's earlier name. The other opened a second connection to the daemon's pipe
 without taking the first, and a pipe has one free instance until the daemon takes a
-client. Both are corrected; they compile for Windows here and cannot run here.
+client. Both are corrected, and both passed on the next run. That run then reached,
+for the first time, the tests that start the real `farloop.exe`, and two of them never
+finished: decision 056.
 
 **Not checked, not done.**
-- Whether the two corrected tests pass is known after the next run on Windows.
 - The organisation's picture has to be set in the browser: GitHub gives no command for
   it.
 - There is no licence file. Until there is one, people may read the code and may not
@@ -1507,3 +1508,47 @@ client. Both are corrected; they compile for Windows here and cannot run here.
   public.
 - The repository is private. Making it public, and the first release, wait for the
   owner's word.
+
+## 056. On Windows the daemon is not handed its command's output (2026-12-09)
+
+**Choice.** Before a command starts the daemon on Windows, it marks its own input,
+output and error handles as not to be handed on. The daemon gets empty ones of its own,
+as before.
+- **Every CI job ends after twenty minutes**, whatever it is doing.
+- **The Linux test that looks for its own listening socket asks again** when the answer
+  is "nobody", for up to a fifth of a second.
+
+**Why.** Windows gives a new program every handle of the one that starts it that is
+marked for handing on, and the handles a program was itself started with are marked. So
+the daemon held the output of the command that started it. Whatever reads a command's
+output until it ends, a script, an agent or a test, then waited for the daemon to end:
+for ever. The first command anyone runs is the one that starts the daemon, so this is
+what a person on Windows would have met first.
+
+It was found by the tests that start the real `farloop.exe`, the first time they ran on
+a real Windows: two never finished, and the job was stopped by hand after forty minutes.
+Without a limit a job may run for six hours, and a private repository has a small
+allowance. Hence the twenty minutes; the slowest job takes about ten.
+
+Programs the command starts afterwards with its own input and output still get them:
+Rust makes each a copy marked for handing on (read in the standard library's source for
+the compiler in use, 1.100.1).
+
+The Linux test failed once on the same run. The rule it met is right and is not
+changed: two processes that hold one listening socket are nobody's login. But the tests
+run side by side in one process, and another test was starting a program at that
+instant. Until a new program replaces the copy of its parent that it begins as, that
+copy holds the parent's sockets. Only the test asks again; the daemon does not.
+
+**Checked.** The change compiles for Windows and passes the linter there
+(cross-compiled; nothing for Windows can run on this Mac). Every test passes on the Mac.
+
+**Not checked.**
+- Whether the two tests now finish on Windows: the run after this commit says. Four of
+  the eleven tests in `crates/farloop/tests/windows.rs` had not reported when the job was
+  stopped, the two stuck ones among them.
+- Other handles that a parent marked for handing on still reach the daemon. Leaving
+  them out needs a list of handles given to Windows when the daemon is started, which
+  Rust's standard library does not offer in a stable release.
+- The Linux test's change was not compiled here: one dependency needs a Linux C
+  compiler, and Docker was not running.
