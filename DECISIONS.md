@@ -1568,8 +1568,13 @@ nothing for Windows can run on this Mac). Every test passes on the Mac.
   machine, with the output in a pipe: the code as text, then the drawing with its
   colour codes and blocks, each within a second.
 
+- On the run after those two tests were changed, every job passed, the tests on Windows
+  for the first time: 81 in the library, 47 of the flow, and all eleven that start the
+  real `farloop.exe`, the pairing test among them. The job test passed too, which says
+  little: it passed most of the time before.
+
 **Not checked.**
-- The pairing test and the job test on Windows after their changes: the next run says.
+- Why the job test failed that once. One pass does not show that the name was the cause.
 - Other handles that a parent marked for handing on still reach the daemon. Leaving
   them out needs a list of handles given to Windows when the daemon is started, which
   Rust's standard library does not offer in a stable release.
